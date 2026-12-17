@@ -11,12 +11,8 @@
       "destination": "/Home.dc.html"
     },
     {
-      "source": "/services",
-      "destination": "/Service.dc.html"
-    },
-    {
       "source": "/contact",
-      "destination": "/Contact.dc.html"
+      "destination": "/contact.html"
     }
   ],
   "redirects": [
@@ -28,6 +24,98 @@
     {
       "source": "/Home.dc.html",
       "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "branding"
+        }
+      ],
+      "destination": "/services/branding-agency",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "video"
+        }
+      ],
+      "destination": "/services/video-production-company",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "performance"
+        }
+      ],
+      "destination": "/services/seo-agency",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "social"
+        }
+      ],
+      "destination": "/services/social-media-agency",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "automation"
+        }
+      ],
+      "destination": "/services/marketing-automation-agency",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "web"
+        }
+      ],
+      "destination": "/services/web-design-company",
+      "permanent": true
+    },
+    {
+      "source": "/Service.dc.html",
+      "destination": "/#services",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/#services",
+      "permanent": false
+    },
+    {
+      "source": "/Contact.dc.html",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/contact.html",
+      "destination": "/contact",
       "permanent": true
     }
   ]

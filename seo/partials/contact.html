@@ -1,0 +1,54 @@
+    <div class="contact-card" id="enquiry" data-email="hello@brandeeze.com" data-wa="">
+      <div class="cc-left">
+        <h2>Have a brand in mind?<br><span class="accent-d">Let's build it together.</span></h2>
+        <p>Tell us what you need. We'll reply with questions, a clear scope and a fixed quote.</p>
+        <ul class="cc-ways">
+          <li><span class="k">Email</span><a href="mailto:hello@brandeeze.com">hello@brandeeze.com</a></li>
+          <li class="wa-only" hidden><span class="k">WhatsApp</span><a class="wa-link" href="#" target="_blank" rel="noopener">Chat with us</a></li>
+          <li><span class="k">Portfolio</span><a href="/brandeeze-profile.pdf" download="Brandeeze-Portfolio.pdf">Download PDF (8 MB)</a></li>
+          <li><span class="k">Office</span><span>Dubai, United Arab Emirates</span></li>
+        </ul>
+      </div>
+      <form class="cc-form" novalidate>
+        <div class="cc-step" data-step="1">
+          <div class="cc-prog"><span>Step <b>1</b> of 2</span><i><em style="width:50%"></em></i></div>
+          <fieldset>
+            <legend>What do you need?</legend>
+            <p class="hint">Pick one or more.</p>
+            <div class="chips">
+              <label><input type="checkbox" name="svc" value="Branding"><span>Branding</span></label>
+              <label><input type="checkbox" name="svc" value="Video & content"><span>Video &amp; content</span></label>
+              <label><input type="checkbox" name="svc" value="SEO & performance"><span>SEO &amp; performance</span></label>
+              <label><input type="checkbox" name="svc" value="Social media"><span>Social media</span></label>
+              <label><input type="checkbox" name="svc" value="Automation"><span>Automation</span></label>
+              <label><input type="checkbox" name="svc" value="Web & software"><span>Web &amp; software</span></label>
+              <label><input type="checkbox" name="svc" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+          <p class="err" data-err="1" hidden>Pick at least one option to continue.</p>
+          <button class="btn btn-navy btn-block" type="button" data-next>Next <span class="arr" aria-hidden="true">→</span></button>
+        </div>
+        <div class="cc-step" data-step="2" hidden>
+          <div class="cc-prog"><span>Step <b>2</b> of 2</span><i><em style="width:100%"></em></i></div>
+          <div class="fields">
+            <label class="f"><span>Your name</span><input name="name" autocomplete="name" required></label>
+            <label class="f"><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="f"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel"></label>
+            <label class="f"><span>Company <em>(optional)</em></span><input name="company" autocomplete="organization"></label>
+            <label class="f full"><span>Project brief</span><textarea name="brief" rows="4" placeholder="What are you launching or growing, and by when?"></textarea></label>
+          </div>
+          <p class="err" data-err="2" hidden>Please add your name and a valid email.</p>
+          <div class="cc-actions">
+            <button class="btn btn-ghost-d" type="button" data-back>← Back</button>
+            <button class="btn btn-navy" type="submit">Send enquiry <span class="arr" aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="cc-step cc-done" data-step="3" hidden>
+          <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span>
+          <h3>Your enquiry is ready.</h3>
+          <p>Your email app has opened with your brief filled in. Press send and we'll take it from there.</p>
+          <p class="small">Nothing opened? Email us at <a href="mailto:hello@brandeeze.com">hello@brandeeze.com</a><span class="wa-only" hidden> or <a class="wa-send" href="#" target="_blank" rel="noopener">send it on WhatsApp</a></span>.</p>
+          <button class="btn btn-ghost-d" type="button" data-reset>Start a new enquiry</button>
+        </div>
+      </form>
+    </div>

@@ -59,6 +59,10 @@ function fill(str, city, ctx) {
 
 /* ---------------- shared chrome ---------------- */
 const ARROW = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+// Shared site chrome (same menu and footer as the homepage)
+const HOME_BODY = fs.readFileSync(path.join(ROOT, "seo/home/body.html"), "utf8");
+const NAV = HOME_BODY.match(/<header class="nav"[\s\S]*?<\/header>/)[0].replace(/href="#/g, 'href="/#').replace(/href="\/#contact"/g, 'href="/contact"');
+const FOOTER = fs.readFileSync(path.join(ROOT, "seo/partials/footer.html"), "utf8").replace('<div class="foot-col">\n        <h4>Contact</h4>', '<div class="foot-col">\n        <h4>Popular</h4>\n        <a href="/dubai">Dubai</a>\n        <a href="/abu-dhabi">Abu Dhabi</a>\n        <a href="/riyadh">Riyadh</a>\n        <a href="/london">London</a>\n        <a href="/locations">All locations</a>\n      </div>\n      <div class="foot-col">\n        <h4>Contact</h4>');
 function head({ title, desc, url, schema, og }) {
   const ogi = SITE + (og && fs.existsSync(path.join(ROOT, og.replace(/^\//, ""))) ? og : "/assets/og/home.jpg");
   return `<!DOCTYPE html>
@@ -77,26 +81,20 @@ function head({ title, desc, url, schema, og }) {
 <meta property="article:modified_time" content="${TODAY}">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#1F2235">
-<link rel="preload" href="/_ds/brandeez-design-system-fbe1068f-90f0-4bec-97b9-453ac5cf9fae/assets/fonts/archivo-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/_ds/brandeez-design-system-fbe1068f-90f0-4bec-97b9-453ac5cf9fae/assets/fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${DS}">
+<link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/seo.css">
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head>
 <body>
-<header class="nav"><div class="in">
-  <a href="/" class="logo" aria-label="Brandeeze home"><img src="/assets/wordmark-on-dark.svg" alt="Brandeeze" width="156" height="18"></a>
-  <nav class="links"><a href="/#services">Services</a><a href="/work">Work</a><a href="/locations">Locations</a><a href="/brandeeze-profile.pdf" download="Brandeeze-Portfolio.pdf">Portfolio ↓</a><a class="btn btn-gold btn-sm" href="/Contact.dc.html">Start a project</a></nav>
-</div></header>
+${NAV}
 <main>`;
 }
 function foot() {
   return `</main>
-<footer class="foot"><div class="wrap">
-  <div><img src="/assets/wordmark-on-dark.svg" alt="Brandeeze" width="156" height="18"><p>A creative and marketing agency based in Dubai, working with brands across the Middle East and around the world.</p></div>
-  <nav><span class="cap">Services</span><a href="/services/marketing-agency">Marketing</a><a href="/services/branding-agency">Branding</a><a href="/services/seo-agency">SEO</a><a href="/services/social-media-agency">Social media</a><a href="/services/web-design-company">Web design</a></nav>
-  <nav><span class="cap">Popular</span><a href="/dubai">Dubai</a><a href="/abu-dhabi">Abu Dhabi</a><a href="/riyadh">Riyadh</a><a href="/london">London</a><a href="/locations">All locations</a></nav>
-  <nav><span class="cap">Brandeeze</span><a href="/">Home</a><a href="/work">Work</a><a href="/brandeeze-profile.pdf" download="Brandeeze-Portfolio.pdf">Download portfolio (PDF)</a><a href="/Contact.dc.html">Contact</a><a href="mailto:hello@brandeeze.com">hello@brandeeze.com</a></nav>
-</div><div class="wrap fine">© ${new Date().getFullYear()} Brandeeze. All rights reserved.</div></footer>
+${FOOTER}
+<script src="/assets/site.js" defer></script>
 </body>
 </html>`;
 }
@@ -200,7 +198,7 @@ function servicePage(svc, city) {
   const body = orders[order].map((k, i) => S[k](i % 2 ? "light" : (i === 0 ? "dark" : "dark2"))).join("\n");
 
   const crumbItems = [["Home", "/"], ["Locations", "/locations"], [city.name, `/${city.slug}`], [sName, url]];
-  const contactHref = "/Contact.dc.html" + (CONTACT_LABEL[svc.group] ? "?service=" + encodeURIComponent(CONTACT_LABEL[svc.group]) : "");
+  const contactHref = "/contact" + (CONTACT_LABEL[svc.group] ? "?service=" + encodeURIComponent(CONTACT_LABEL[svc.group]) : "");
   const ctas = `<div class="ctas"><a class="btn btn-gold" href="${contactHref}">${pick(r, ["Get a free consultation", "Start a project", "Talk to our team"])}${ARROW}</a><a class="btn btn-ghost" href="/work">See our work</a></div>`;
   const facts = `<div class="facts compact"><div><span>Working hours</span><b>${esc(ctx.tz.short)}</b></div><div><span>Currency</span><b>${esc(co.cur[0] === "USD" ? "USD" : co.cur[0] + " or USD")}</b></div><div><span>Languages</span><b>${esc(list(co.lang.slice(0, 2)))}</b></div><div><span>Based in</span><b>Dubai, UAE</b></div></div>`;
   let hero;
@@ -236,13 +234,13 @@ function cityHub(city) {
   const groups = GROUP_ORDER.map((gk) => [GROUPS[gk].label, SERVICES.filter((s) => s.group === gk)]);
   const html = head({ title, desc, url, og: `/assets/og/city-${city.slug}.jpg`, schema: { "@context": "https://schema.org", "@graph": [ORG, crumbSchema(crumbItems),
       { "@type": "CollectionPage", name: title, url: SITE + url, dateModified: TODAY, about: { "@type": "City", name: city.name } }] } }) +
-    withPh(`<section class="hero h-giant"><div class="ghost" aria-hidden="true">${esc(city.name)}</div><div class="wrap">${crumbs(crumbItems)}<span class="label">${esc(cap(co.short))} · ${esc(co.region)}</span><h1>Marketing agency in ${esc(city.name)}</h1><div class="grid2 end"><p class="lead">${esc(`Branding, content, SEO, paid media, social, automation and web for ${city.name} businesses, delivered by one team.`)}</p><div class="ctas"><a class="btn btn-gold" href="/Contact.dc.html">Get a free consultation${ARROW}</a></div></div></div></section>
+    withPh(`<section class="hero h-giant"><div class="ghost" aria-hidden="true">${esc(city.name)}</div><div class="wrap">${crumbs(crumbItems)}<span class="label">${esc(cap(co.short))} · ${esc(co.region)}</span><h1>Marketing agency in ${esc(city.name)}</h1><div class="grid2 end"><p class="lead">${esc(`Branding, content, SEO, paid media, social, automation and web for ${city.name} businesses, delivered by one team.`)}</p><div class="ctas"><a class="btn btn-gold" href="/contact">Get a free consultation${ARROW}</a></div></div></div></section>
 <section class="sec dark2"><div class="wrap grid2"><div><span class="label">${esc(city.name)}</span><h2 class="h2">Marketing in ${esc(city.name)}</h2></div><div class="prose"><p>${esc(`${city.name} is ${city.angle}. ${cap(co.short)} is ${co.note}.`)}</p><p>${esc(co.search)} ${esc(ctx.tz.long)}</p></div></div></section>
 <section class="sec light"><div class="wrap"><span class="label">Services</span><h2 class="h2">Everything we offer in ${esc(city.name)}</h2>
 <div class="hub">${groups.map(([gl, ss]) => `<div><h3>${esc(gl)}</h3><ul>${ss.map((s) => `<li><a href="/${city.slug}/${s.slug}">${esc(s.name)} in ${esc(city.name)}</a></li>`).join("")}</ul></div>`).join("")}</div></div></section>
 <section class="sec dark2"><div class="wrap"><span class="label">Industries</span><h2 class="h2">Sectors we know in ${esc(city.name)}</h2><div class="cards">${city.ind.map((k) => `<div class="card"><h3>${esc(INDUSTRIES[k].label)}</h3><p>${esc(cap(INDUSTRIES[k].buyer))}.</p></div>`).join("")}</div></div></section>
 <section class="sec light"><div class="wrap"><span class="label">Nearby</span><h2 class="h2">Other locations</h2><ul class="links-list cols">${ctx.nearby.map((c) => `<li><a href="/${c.slug}">Marketing agency in ${esc(c.name)}${ARROW}</a></li>`).join("")}<li><a href="/locations">All locations${ARROW}</a></li></ul></div></section>
-<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/Contact.dc.html">Start a project${ARROW}</a></div></div></section>`, city) + foot();
+<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/contact">Start a project${ARROW}</a></div></div></section>`, city) + foot();
   return { url, html };
 }
 
@@ -256,11 +254,11 @@ function serviceHub(svc) {
   const byRegion = REGION_ORDER.map((rg) => [rg, CITIES.filter((c) => COUNTRIES[c.cc].region === rg)]).filter(([, cs]) => cs.length);
   const html = head({ title, desc, url, og: `/assets/og/svc-${svc.slug}.jpg`, schema: { "@context": "https://schema.org", "@graph": [ORG, crumbSchema(crumbItems), webPage(url, title, desc),
       { "@type": "Service", name: svc.name, serviceType: svc.name, url: SITE + url, provider: { "@id": SITE + "/#org" }, areaServed: CITIES.map((c) => ({ "@type": "City", name: c.name })) }] } }) +
-    `<section class="hero h-split"><div class="wrap">${crumbs(crumbItems)}<div class="grid2 end"><div><span class="label">${esc(g.label)}</span><h1>${esc(svc.name)}</h1><p class="lead">${esc(plain(svc.leads[1] || svc.leads[0]))}</p><div class="ctas"><a class="btn btn-gold" href="/Contact.dc.html">Get a free consultation${ARROW}</a></div></div>${svcFig(svc.group, svc.name)}</div></div></section>
+    `<section class="hero h-split"><div class="wrap">${crumbs(crumbItems)}<div class="grid2 end"><div><span class="label">${esc(g.label)}</span><h1>${esc(svc.name)}</h1><p class="lead">${esc(plain(svc.leads[1] || svc.leads[0]))}</p><div class="ctas"><a class="btn btn-gold" href="/contact">Get a free consultation${ARROW}</a></div></div>${svcFig(svc.group, svc.name)}</div></div></section>
 <section class="sec dark2"><div class="wrap grid2"><div><span class="label">Overview</span><h2 class="h2">What's included</h2><p class="muted">${esc(plain(svc.what[0]))}</p></div><ol class="deliver">${svc.deliver.map((d, i) => `<li><span class="n">0${i + 1}</span><div><h3>${esc(plain(d[0]))}</h3><p>${esc(plain(d[1]))}</p></div></li>`).join("")}</ol></div></section>
 ${(() => { const cs = WORK.filter((w) => w.groups.includes(svc.group) || (svc.group === "agency" && w.featured) || (svc.group === "data" && w.groups.includes("search")) || (svc.group === "video" && w.groups.some((g) => g === "brand" || g === "social"))).sort((x, y) => (y.images.length ? 2 : 0) + (y.featured ? 1 : 0) - ((x.images.length ? 2 : 0) + (x.featured ? 1 : 0))).slice(0, 6); return cs.length ? `<section class="sec light"><div class="wrap"><span class="label">Case studies</span><h2 class="h2">${esc(svc.name)}: proof, not promises</h2><div class="wgrid three">${cs.map(workCard).join("")}</div><p class="muted" style="margin-top:24px"><a class="u" href="/work">See all ${WORK.length} case studies</a></p></div></section>` : ""; })()}
 <section class="sec dark2"><div class="wrap"><span class="label">Locations</span><h2 class="h2">${esc(svc.name)} by city</h2><div class="hub">${byRegion.map(([rg, cs]) => `<div><h3>${esc(rg)}</h3><ul>${cs.map((c) => `<li><a href="/${c.slug}/${svc.slug}">${esc(svc.name)} in ${esc(c.name)}</a></li>`).join("")}</ul></div>`).join("")}</div></div></section>
-<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/Contact.dc.html">Start a project${ARROW}</a></div></div></section>` + foot();
+<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/contact">Start a project${ARROW}</a></div></div></section>` + foot();
   return { url, html };
 }
 
@@ -302,7 +300,7 @@ function workIndex() {
   <div class="wgrid" id="wgrid">${WORK.map(workCard).join("")}</div></div></section>
 <section class="sec dark2"><div class="wrap grid2"><div><span class="label">Ventures</span><h2 class="h2">Brands we built ourselves</h2><p class="muted">We don't just advise. We've launched and grown our own businesses with the same playbook.</p></div>
   <div class="cards">${VENTURES.map((v) => `<a class="card" href="${v.url}" target="_blank" rel="noopener"><h3>${esc(v.name)} ↗</h3><p>${esc(v.text)}</p></a>`).join("")}</div></div></section>
-<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/Contact.dc.html">Start a project${ARROW}</a></div></div></section>
+<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/contact">Start a project${ARROW}</a></div></div></section>
 <script>(()=>{const b=[...document.querySelectorAll('.chip')],c=[...document.querySelectorAll('.wcard')];b.forEach(x=>x.addEventListener('click',()=>{b.forEach(y=>y.classList.toggle('on',y===x));const f=x.dataset.f;c.forEach(k=>k.hidden=!(f==='All'||k.dataset.cat===f));}));})();</script>` + foot();
   return { url, html };
 }
@@ -328,7 +326,7 @@ ${w.proof ? `<section class="sec light"><div class="wrap"><span class="label">Pr
 <section class="sec ${w.proof || w.images.length ? "dark2" : "light"}"><div class="wrap grid2"><div><span class="label">Services used</span><h2 class="h2">How we can help you</h2><div class="wtags big">${w.services.map((s) => `<span>${esc(s)}</span>`).join("")}</div></div>
   <ul class="links-list">${svcLinks.map((s) => `<li><a href="/services/${s}">${esc(SVC[s].name)}${ARROW}</a></li>`).join("")}<li><a href="/work">All case studies${ARROW}</a></li></ul></div></section>
 ${related.length ? `<section class="sec light"><div class="wrap"><span class="label">More work</span><h2 class="h2">More ${esc(w.cat.toLowerCase())}</h2><div class="wgrid three">${related.map(workCard).join("")}</div></div></section>` : ""}
-<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/Contact.dc.html">Start a project${ARROW}</a><a class="btn btn-ghost" href="/work">See all work</a></div></div></section>` + foot();
+<section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/contact">Start a project${ARROW}</a><a class="btn btn-ghost" href="/work">See all work</a></div></div></section>` + foot();
   return { url, html };
 }
 function proofFor(svc, city, r) {
@@ -369,7 +367,7 @@ for (const city of CITIES) {
   const h = cityHub(city); write(h.url, h.html); urls.push(h.url);
   for (const svc of SERVICES) { const p = servicePage(svc, city); write(p.url, p.html); urls.push(p.url); n++; }
 }
-urls.push("/work", ...WORK.map((w) => "/work/" + w.slug), "/Contact.dc.html");
+urls.push("/work", ...WORK.map((w) => "/work/" + w.slug), "/contact");
 
 /* ---------------- inject case studies into the JS service page ---------------- */
 {
@@ -398,7 +396,7 @@ const llms = `# Brandeeze
 
 > Brandeeze is a creative and marketing agency based in Dubai, UAE. One team delivers six disciplines: branding, video and content, SEO and performance marketing, social media, automation (CRM, WhatsApp, AI agents) and web and software. Clients across ${new Set(WORK.map((w) => w.cc)).size}+ countries; $2M+ revenue generated for clients; 50+ businesses scaled.
 
-- Contact: hello@brandeeze.com · ${SITE}/Contact.dc.html
+- Contact: hello@brandeeze.com · ${SITE}/contact
 - Company profile and portfolio (PDF): ${SITE}/brandeeze-profile.pdf
 - Based in: Dubai, United Arab Emirates. Works in English and Arabic.
 
