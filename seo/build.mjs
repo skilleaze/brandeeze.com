@@ -42,12 +42,9 @@ function ctxFor(city) {
   const a0 = 9 - utc, a1 = 18 - utc, b0 = 9 - HQ.utc, b1 = 18 - HQ.utc;
   const overlap = Math.max(0, Math.min(a1, b1) - Math.max(a0, b0));
   let tz;
-  if (city.cc === "AE") tz = { short: "Same time zone", long: `${city.name} is on the same clock as our Dubai team, so we can meet in person or jump on a call the same day.` };
-  else if (diff === 0) tz = { short: "Same time zone as Dubai", long: `${city.name} shares Dubai's time zone, so our working days line up completely.` };
-  else if (overlap >= 6) tz = { short: `${Math.round(overlap)}h shared working day`, long: `${city.name} is ${Math.abs(diff)} hour${Math.abs(diff) === 1 ? "" : "s"} ${diff > 0 ? "ahead of" : "behind"} Dubai, so our working days overlap for about ${Math.round(overlap)} hours.` };
-  else if (overlap >= 2.5) tz = { short: `~${Math.round(overlap)}h daily overlap`, long: `We share roughly ${Math.round(overlap)} working hours a day with ${city.name}, which is plenty for calls, reviews and quick decisions.` };
-  else if (diff > 0) tz = { short: `9am Dubai = ${clock(9 + diff)} ${city.name}`, long: `When our Dubai team starts at 9am it's ${clock(9 + diff)} in ${city.name}, so we schedule ${city.name} calls at the start of our day.` };
-  else tz = { short: `9am ${city.name} = ${clock(9 - diff)} Dubai`, long: `Your 9am in ${city.name} is ${clock(9 - diff)} in Dubai, so we keep evening slots open for ${city.name} clients and work async in between.` };
+  if (city.cc === "AE" || city.cc === "IN") tz = { short: "Flexible hours", long: `We plan calls around the working day in ${city.name} and travel for workshops and shoots when a project needs it.` };
+  else if (Math.abs(utc - HQ.utc) <= 3) tz = { short: "Easy overlap", long: `Our working day overlaps comfortably with ${city.name}, so calls, reviews and quick decisions are simple to schedule.` };
+  else tz = { short: "Calls in your hours", long: `We book calls in ${city.name} working hours, run kick-offs and reviews on video and share progress in real time, so the time difference never slows a project down.` };
   const nearby = CITIES.filter((c) => c.slug !== city.slug && c.cc === city.cc);
   const regional = CITIES.filter((c) => c.slug !== city.slug && c.cc !== city.cc && COUNTRIES[c.cc].region === co.region);
   return { co, utc, tz, overlap, nearby: [...nearby, ...regional].slice(0, 6), local: city.cc === HQ.cc };
@@ -101,11 +98,11 @@ ${FOOTER}
 const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.map(([n, u], i) => i === items.length - 1 ? `<span>${esc(n)}</span>` : `<a href="${u}">${esc(n)}</a>`).join("<i>/</i>")}</nav>`;
 const crumbSchema = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 const ORG = { "@type": ["ProfessionalService", "Organization"], "@id": SITE + "/#org", name: "Brandeeze", url: SITE + "/", logo: SITE + "/assets/wordmark-on-dark.svg", image: SITE + "/assets/og-image.jpg", email: "hello@brandeeze.com", slogan: "Brands people choose.",
-  description: "Brandeeze is a Dubai-based creative and marketing agency for branding, video and content, SEO and performance marketing, social media, automation and web and software.",
+  description: "Brandeeze is a creative and marketing agency for branding, video and content, SEO and performance marketing, social media, automation and web and software.",
   knowsAbout: ["Branding", "Logo design", "Video production", "SEO", "Local SEO", "Google Ads", "Meta ads", "Performance marketing", "Social media marketing", "Marketing automation", "WhatsApp automation", "CRM", "AI automation", "Web design", "E-commerce development", "Software development", "Data analytics"],
   areaServed: [{ "@type": "Place", name: "Worldwide" }, { "@type": "Country", name: "United Arab Emirates" }, { "@type": "Country", name: "Saudi Arabia" }, { "@type": "Country", name: "Qatar" }, { "@type": "Country", name: "India" }],
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "hello@brandeeze.com", availableLanguage: ["English", "Arabic"] },
-  address: { "@type": "PostalAddress", addressLocality: "Dubai", addressCountry: "AE" } };
+  address: { "@type": "PostalAddress", addressLocality: "Mangalore", addressRegion: "Karnataka", addressCountry: "IN" } };
 const webPage = (url, name, desc, about) => ({ "@type": "WebPage", "@id": SITE + url + "#webpage", url: SITE + url, name, description: desc, inLanguage: "en", isPartOf: { "@type": "WebSite", "@id": SITE + "/#website", name: "Brandeeze", url: SITE + "/" }, publisher: { "@id": SITE + "/#org" }, dateModified: TODAY, ...(about ? { about } : {}) });
 // Photography (generated in Magnific for Brandeeze)
 const CITY_PH = new Set(["dubai", "abu-dhabi", "riyadh", "doha", "london", "new-york", "singapore", "toronto"]);
@@ -144,9 +141,9 @@ function servicePage(svc, city) {
   g.faqs.forEach((f) => faqs.push([F(f[0]), F(f[1])]));
   if (!svc.faqs.some((f) => /best/i.test(f[0])))
     faqs.push([`How do I choose the best ${sLow} in ${city.name}?`, `Shortlist providers who can show results for businesses like yours, explain exactly what they will do in the first 90 days and report on leads and revenue rather than vanity metrics. Ask how they handle ${city.name}'s market specifically: ${lc(co.search)}`]);
-  if (city.slug === "dubai") faqs.push(["Where is Brandeeze based?", "Brandeeze is based in Dubai, so we can meet in person, run workshops at your office and be on set for shoots across the UAE."]);
-  else if (ctx.local) faqs.push([`Do you meet clients in ${city.name}?`, `Yes. ${city.name} is within easy reach of our Dubai base, so we regularly meet clients, run workshops and shoot on location here.`]);
-  else faqs.push([`Can a Dubai-based agency work for a business in ${city.name}?`, `Yes. ${ctx.tz.long} We run kick-offs and reviews on video calls, share progress in real time and travel for workshops and shoots when a project needs it.`]);
+  if (city.slug === "dubai") faqs.push(["Do you work with businesses in Dubai?", "Yes. We work with brands across Dubai and the UAE, run kick-offs and reviews on video calls, and travel for workshops and shoots when a project needs it."]);
+  else if (ctx.local) faqs.push([`Do you work with businesses in ${city.name}?`, `Yes. ${ctx.tz.long} We share progress in real time and keep one lead on your account from start to finish.`]);
+  else faqs.push([`Can Brandeeze work for a business in ${city.name}?`, `Yes. ${ctx.tz.long} We run kick-offs and reviews on video calls, share progress in real time and travel for workshops and shoots when a project needs it.`]);
   if (co.cur[0] !== "AED") faqs.push([`Can you quote in ${co.cur[0]} (${co.cur[1]})?`, co.cur[0] === "USD" ? "Yes. We quote and invoice in US dollars." : `Yes. We can quote and invoice in ${co.cur[0]} or USD, whichever is easier for your finance team.`]);
   const nonEn = co.lang.filter((l) => l !== "English");
   if (nonEn.length) faqs.push([`Can you create ${sLow === "logo design" ? "work" : "content"} in ${nonEn[0]}?`, nonEn[0] === "Arabic" ? "Yes. Our team creates content in English and Arabic in-house, written by native speakers, not machine translated." : `Yes. We work in English and Arabic in-house and partner with native ${nonEn[0]} writers and reviewers when your audience in ${city.name} needs it.`]);
@@ -167,7 +164,7 @@ function servicePage(svc, city) {
     <span class="label">${pick(r, ["Process", "How it works", "How we work"])}</span><h2 class="h2">${esc(pick(r, ["Four steps. No guesswork.", "From first call to results", `How a ${topic} project runs`]))}</h2>
     <div class="steps">${g.steps.map((s, i) => `<div class="step" style="--w:${(i + 1) * 25}%"><span class="n">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(F(s[1]))}</p></div>`).join("")}</div></div></section>`;
   S.local = (bg) => `<section class="sec ${bg}"><div class="wrap grid2">
-    <div><span class="label">${esc(city.name)}</span><h2 class="h2">${esc(pick(r, [ctx.local ? `Your ${topic} team, close to home` : `Working with us from ${city.name}`, `${city.name} at a glance`, `What makes ${city.name} different`]))}</h2></div>
+    <div><span class="label">${esc(city.name)}</span><h2 class="h2">${esc(pick(r, [`Working with us from ${city.name}`, `${city.name} at a glance`, `What makes ${city.name} different`]))}</h2></div>
     <div><div class="facts">
       <div><span>Working hours</span><b>${esc(ctx.tz.short)}</b></div>
       <div><span>We quote in</span><b>${esc(co.cur[0] === "USD" ? "USD" : co.cur[0] + " or USD")}</b></div>
@@ -175,7 +172,7 @@ function servicePage(svc, city) {
       <div><span>Channels that matter</span><b>${esc(list(co.social.slice(0, 3)))}</b></div>
     </div><p class="muted" style="margin-top:20px">${esc(ctx.tz.long)} ${esc(co.search)}</p></div></div></section>`;
   const whySets = [
-    [["One team, six disciplines", "Brand, content, SEO and performance, social, automation and web under one roof, so nothing gets lost between suppliers."], ["Reporting you can read", "One dashboard and a monthly review focused on leads, sales and revenue."], ["Built for the region", "Based in Dubai, fluent in English and Arabic, and used to working across time zones."]],
+    [["One team, six disciplines", "Brand, content, SEO and performance, social, automation and web under one roof, so nothing gets lost between suppliers."], ["Reporting you can read", "One dashboard and a monthly review focused on leads, sales and revenue."], ["Built for the region", "Fluent in English and Arabic, and used to working across time zones."]],
     [["Strategy first", "Every project starts with your numbers and your customers, not a template."], ["Craft that stands out", "Design, film and copy made to be remembered in a crowded market."], ["Honest by default", "No fake reviews, no guaranteed rankings, no hidden fees. Just clear work and clear results."]],
     [["Senior people on your account", "A dedicated lead who coordinates every specialist you need."], ["Fast, in-house production", "Design, video and development made by our team, not outsourced."], ["Measured on results", "We agree targets up front and report against them every month."]],
   ];
@@ -200,7 +197,7 @@ function servicePage(svc, city) {
   const crumbItems = [["Home", "/"], ["Locations", "/locations"], [city.name, `/${city.slug}`], [sName, url]];
   const contactHref = "/contact" + (CONTACT_LABEL[svc.group] ? "?service=" + encodeURIComponent(CONTACT_LABEL[svc.group]) : "");
   const ctas = `<div class="ctas"><a class="btn btn-gold" href="${contactHref}">${pick(r, ["Get a free consultation", "Start a project", "Talk to our team"])}${ARROW}</a><a class="btn btn-ghost" href="/work">See our work</a></div>`;
-  const facts = `<div class="facts compact"><div><span>Working hours</span><b>${esc(ctx.tz.short)}</b></div><div><span>Currency</span><b>${esc(co.cur[0] === "USD" ? "USD" : co.cur[0] + " or USD")}</b></div><div><span>Languages</span><b>${esc(list(co.lang.slice(0, 2)))}</b></div><div><span>Based in</span><b>Dubai, UAE</b></div></div>`;
+  const facts = `<div class="facts compact"><div><span>Working hours</span><b>${esc(ctx.tz.short)}</b></div><div><span>Currency</span><b>${esc(co.cur[0] === "USD" ? "USD" : co.cur[0] + " or USD")}</b></div><div><span>Languages</span><b>${esc(list(co.lang.slice(0, 2)))}</b></div><div><span>Clients in</span><b>10+ countries</b></div></div>`;
   let hero;
   if (layout === 0) hero = `<section class="hero h-split"><div class="wrap">${crumbs(crumbItems)}<div class="grid2 end"><div><span class="label">${esc(g.label)} · ${esc(city.name)}</span><h1>${esc(h1)}</h1><p class="lead">${esc(lead)}</p>${ctas}</div><div class="hero-side">${bars()}${facts}</div></div></div></section>`;
   else if (layout === 1) hero = `<section class="hero h-giant"><div class="ghost" aria-hidden="true">${esc(city.name)}</div><div class="wrap">${crumbs(crumbItems)}<span class="label">${esc(cap(co.short))} · ${esc(co.region)}</span><h1>${esc(h1)}</h1><div class="grid2 end"><p class="lead">${esc(lead)}</p>${ctas}</div>${facts}</div></section>`;
@@ -214,7 +211,7 @@ function servicePage(svc, city) {
     crumbSchema(crumbItems),
     { "@type": "FAQPage", mainEntity: faqSel.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
   const quick = `<section class="sec quick"><div class="wrap"><div class="qa"><span class="label">In short</span><dl>
-    <div><dt>What</dt><dd>${esc(city.slug === "dubai" ? `Brandeeze provides ${topic} for businesses in Dubai, from our studio in the city.` : `Brandeeze provides ${topic} for businesses in ${city.name}, ${co.short}, from our base in Dubai.`)}</dd></div>
+    <div><dt>What</dt><dd>${esc(`Brandeeze provides ${topic} for businesses in ${city.name}, ${co.short}.`)}</dd></div>
     <div><dt>Includes</dt><dd>${esc(list(deliver.slice(0, 4).map((d) => lc(F(d[0])))))}.</dd></div>
     <div><dt>Working together</dt><dd>${esc(`${ctx.tz.short}; quotes in ${co.cur[0] === "USD" ? "USD" : co.cur[0] + " or USD"}; content in ${list(co.lang.slice(0, 2))}.`)}</dd></div>
     <div><dt>Proof</dt><dd><a class="u" href="/work/${proofs[0].slug}">${esc(proofs[0].client)}</a>: ${esc(proofs[0].headline)}.</dd></div>
@@ -269,7 +266,7 @@ function locations() {
   const desc = `Brandeeze works with brands in ${CITIES.length} cities, from Dubai and Riyadh to London and New York. Find marketing, branding, SEO and web services in your city.`;
   const byRegion = REGION_ORDER.map((rg) => [rg, CITIES.filter((c) => COUNTRIES[c.cc].region === rg)]).filter(([, cs]) => cs.length);
   const html = head({ title, desc, url, og: "/assets/og/locations.jpg", schema: { "@context": "https://schema.org", "@graph": [ORG, webPage(url, title, desc), crumbSchema([["Home", "/"], ["Locations", url]])] } }) +
-    `<section class="hero h-split"><div class="wrap">${crumbs([["Home", "/"], ["Locations", url]])}<div class="grid2 end"><div><span class="label">Based in Dubai · Working worldwide</span><h1>Where we work</h1><p class="lead">${esc(`From our base in Dubai we work with brands in ${CITIES.length} cities across ${Object.keys(COUNTRIES).length} countries. Pick your city to see how we help businesses there.`)}</p></div><div class="hero-side">${bars()}</div></div></div></section>
+    `<section class="hero h-split"><div class="wrap">${crumbs([["Home", "/"], ["Locations", url]])}<div class="grid2 end"><div><span class="label">Working worldwide</span><h1>Where we work</h1><p class="lead">${esc(`We work with brands in ${CITIES.length} cities across ${Object.keys(COUNTRIES).length} countries. Pick your city to see how we help businesses there.`)}</p></div><div class="hero-side">${bars()}</div></div></div></section>
 <section class="sec light"><div class="wrap"><div class="hub">${byRegion.map(([rg, cs]) => `<div><h3>${esc(rg)}</h3><ul>${cs.map((c) => `<li><a href="/${c.slug}">${esc(c.name)}, ${esc(COUNTRIES[c.cc].short.replace(/^the /, ""))}</a></li>`).join("")}</ul></div>`).join("")}</div></div></section>` + foot();
   return { url, html };
 }
@@ -394,11 +391,11 @@ fs.writeFileSync(path.join(OUT, "robots.txt"), `# Brandeeze welcomes search engi
 // llms.txt (summary for AI assistants) and llms-full.txt (detail)
 const llms = `# Brandeeze
 
-> Brandeeze is a creative and marketing agency based in Dubai, UAE. One team delivers six disciplines: branding, video and content, SEO and performance marketing, social media, automation (CRM, WhatsApp, AI agents) and web and software. Clients across ${new Set(WORK.map((w) => w.cc)).size}+ countries; $2M+ revenue generated for clients; 50+ businesses scaled.
+> Brandeeze is a creative and marketing agency. One team delivers six disciplines: branding, video and content, SEO and performance marketing, social media, automation (CRM, WhatsApp, AI agents) and web and software. Clients across ${new Set(WORK.map((w) => w.cc)).size}+ countries; $2M+ revenue generated for clients; 50+ businesses scaled.
 
 - Contact: hello@brandeeze.com · ${SITE}/contact
 - Company profile and portfolio (PDF): ${SITE}/brandeeze-profile.pdf
-- Based in: Dubai, United Arab Emirates. Works in English and Arabic.
+- Office: Mangalore, Karnataka, India. Works with clients worldwide, in English and Arabic.
 
 ## Services
 ${SERVICES.map((s) => `- [${s.name}](${SITE}/services/${s.slug}): ${s.leads[0].replace(/ in \{city\}/g, "").replace(/\{city\}/g, "your market").replace(/\{[a-z]+\}/g, "")}`).join("\n")}
