@@ -122,3 +122,9 @@
     rv.forEach(function (el) { el.classList.add("rv"); io.observe(el); });
   }
 })();
+
+// Work by service filter
+(function(){var g=document.getElementById('wkgrid');if(!g)return;var cards=[].slice.call(g.querySelectorAll('.wk')),tabs=[].slice.call(document.querySelectorAll('.wk-tab'));
+function show(f){cards.forEach(function(c){c.hidden=f==='all'?!c.hasAttribute('data-lead'):c.getAttribute('data-seg')!==f});tabs.forEach(function(t){var on=t.getAttribute('data-f')===f;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)})}
+tabs.forEach(function(t){t.setAttribute('role','tab');t.addEventListener('click',function(){show(t.getAttribute('data-f'))})});})();
+(function(){var g=document.getElementById('wkgrid');if(!g)return;[].forEach.call(document.querySelectorAll('.wk-tab'),function(t){t.addEventListener('click',function(){g.scrollLeft=0})})})();
