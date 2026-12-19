@@ -229,3 +229,88 @@ dl.kv dd{margin:0}
 .stage-chips span{font-size:13px}
 
 .auth-card .tag{text-align:center;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:-14px 0 18px}
+
+/* =====================================================================
+   PHONE APP (≤ 900px): app bar on top, tab bar at the bottom, cards instead of tables,
+   forms as sheets that slide up, safe areas for notches and home bars. Installable (manifest + sw.js).
+   ===================================================================== */
+.tabbar,.sheet{display:none}
+@media(max-width:900px){
+  html,body{background:#F6F6F9;overscroll-behavior-y:none}
+  body{-webkit-tap-highlight-color:transparent}
+  .side,.scrim{display:none!important}
+  .mtop{display:flex;align-items:center;gap:12px;background:#1F2235;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;position:sticky;top:0;z-index:30}
+  .mtop img{height:14px}
+  .mtop .ttl{color:#A9ACBD;font-size:13px;border-left:1px solid #3A3F5C;padding-left:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mtop .add{margin-left:auto;background:#EBBD4F;color:#1F2235;border:0;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+  main{padding:16px 14px calc(96px + env(safe-area-inset-bottom))}
+
+  /* bottom tab bar */
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:35;background:rgba(255,255,255,.97);
+    border-top:1px solid #E4E3EA;padding:6px 4px calc(6px + env(safe-area-inset-bottom));-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+  .tabbar button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:none;color:#8A8EA3;font-size:10.5px;font-weight:500;padding:6px 0;cursor:pointer;border-radius:12px}
+  .tabbar button svg{width:23px;height:23px}
+  .tabbar button.on{color:#1F2235}
+  .tabbar button.on svg{stroke-width:2.1}
+  .tabbar button.on::after{content:"";position:absolute;top:-6px;width:22px;height:3px;border-radius:0 0 3px 3px;background:#EBBD4F}
+  .tabbar .tb-badge{position:absolute;top:2px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 5px;border-radius:9px;background:#EBBD4F;color:#1F2235;font-size:10px;font-weight:700;font-style:normal;line-height:17px;text-align:center}
+
+  /* "More" sheet */
+  .sheet{display:block;position:fixed;inset:0;z-index:55}
+  .sheet[hidden]{display:none!important}
+  .sheet-scrim{position:absolute;inset:0;background:rgba(31,34,53,.45);animation:bzfade .2s ease}
+  .sheet-box{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:20px 20px 0 0;padding:8px 14px calc(16px + env(safe-area-inset-bottom));animation:bzup .25s cubic-bezier(.2,.8,.2,1);max-height:85vh;overflow:auto}
+  .grab{width:38px;height:4px;border-radius:4px;background:#D9D8E0;margin:4px auto 12px}
+  .sheet-me{display:flex;justify-content:space-between;align-items:baseline;padding:0 6px 12px;border-bottom:1px solid #EFEEF3;margin-bottom:6px}
+  .sheet-me span{color:#8A8EA3;font-size:12px;text-transform:capitalize}
+  .sheet-list button{display:flex;align-items:center;gap:14px;width:100%;border:0;background:none;padding:13px 8px;font-size:15px;color:#1F2235;cursor:pointer;border-radius:12px;text-align:left}
+  .sheet-list button svg{width:21px;height:21px;color:#5A5F75}
+  .sheet-list button.on{background:#F3F2F6}
+  .sheet-list button.danger,.sheet-list button.danger svg{color:#B3261E}
+  .sheet-tip{margin:8px 6px 2px;padding:12px 14px;background:#FBF3DE;border-radius:12px;font-size:13px;line-height:1.5}
+  @keyframes bzup{from{transform:translateY(100%)}to{transform:none}}
+  @keyframes bzfade{from{opacity:0}to{opacity:1}}
+
+  /* page header and filters */
+  .bar{gap:10px;margin-bottom:14px}
+  .bar h2{font-size:21px;flex:1 1 100%}
+  .bar .range{flex:1}
+  .bar .range .dd-btn,.bar .range select{width:100%}
+  .bar>.btn{flex:none}
+  .stabs,.chips.stage-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-14px;margin-right:-14px;padding:0 14px 2px}
+  .stabs::-webkit-scrollbar{display:none}
+  .stabs button{white-space:nowrap;flex:none;padding:8px 14px}
+  .filters .q{min-width:0;flex:1 1 100%!important;width:100%!important}
+  .filters .in,.filters .dd-btn.in{flex:1;min-width:0}
+
+  /* number tiles: two per row */
+  .tiles{grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+  .tile{padding:13px 14px;border-radius:14px}
+  .tile .k{font-size:12px}
+  .tile .v{font-size:20px}
+  .tile .s{font-size:11px;line-height:1.35}
+  .card{border-radius:14px}
+
+  /* tables → cards */
+  table.cards thead{display:none}
+  table.cards,table.cards tbody{display:block;width:100%}
+  table.cards tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:12px 14px;border-bottom:1px solid #EFEEF3}
+  table.cards tr:last-child{border-bottom:0}
+  table.cards tr.click{cursor:pointer}
+  table.cards tr.click:active{background:#F6F6F9}
+  table.cards td{display:flex;align-items:center;gap:6px;padding:0!important;border:0!important;text-align:left!important;font-size:13px;white-space:normal}
+  table.cards td::before{content:attr(data-l);color:#8A8EA3;font-size:11px}
+  table.cards td:first-child{flex:1 1 100%;font-size:14.5px}
+  table.cards td:first-child::before{display:none}
+  table.cards td[data-l=""]::before{display:none}
+  .tw{overflow-x:auto}
+
+  /* forms: sheets that slide up, big touch targets, no iOS zoom */
+  .modal{place-items:end stretch;padding:0}
+  .modal-box{max-width:none;border-radius:20px 20px 0 0;max-height:92vh;animation:bzup .25s cubic-bezier(.2,.8,.2,1);padding-bottom:env(safe-area-inset-bottom)}
+  .drawer{width:100vw;padding-top:env(safe-area-inset-top);padding-bottom:calc(20px + env(safe-area-inset-bottom));animation:bzup .25s cubic-bezier(.2,.8,.2,1)}
+  input,select,textarea,.in,.dd-btn{font-size:16px!important}
+  .btn{min-height:42px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
+}
+@media(max-width:900px) and (display-mode:standalone){ .mtop{padding-top:calc(14px + env(safe-area-inset-top))} }

@@ -129,6 +129,43 @@ const NAV = [
   ['Settings', [['team', 'Team & settings']]]
 ];
 const TABS = NAV.flatMap(g => g[1]);
+/* ---------- phone app: bottom tab bar, "More" sheet, install, list rows as cards ---------- */
+const TABBAR = [['dashboard', 'Home', '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>'], ['enquiries', 'Enquiries', '<path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/>'],
+  ['orders', 'Orders', '<path d="M6 3h12l1 4H5z"/><path d="M5 7h14v13H5z"/><path d="M9 12h6"/>'], ['website', 'Visitors', '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>']];
+let INSTALL = null; window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); INSTALL = e; });
+const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+function closeSheet() { const sh = $('#sheet'); if (sh && !sh.hidden) { sh.hidden = true; sh.innerHTML = ''; document.body.classList.remove('sheet-open'); } }
+function moreSheet() {
+  const sh = $('#sheet'); const items = TABS.filter(([k]) => !TABBAR.some(t => t[0] === k) && (k !== 'team' || can('admin')));
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  sh.innerHTML = `<div class="sheet-scrim" data-x="1"></div><div class="sheet-box" role="dialog" aria-label="More"><div class="grab"></div>
+    <div class="sheet-me"><b>${esc(S.me.name)}</b><span>${esc(S.me.role)}</span></div>
+    <div class="sheet-list">${items.map(([k, l]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${SVG(ICONS[k])}<span>${l}</span></button>`).join('')}
+      ${can('admin', 'sales') ? `<button data-s="order">${SVG('<path d="M12 5v14M5 12h14"/>')}<span>Add order</span></button>` : ''}
+      ${standalone() ? '' : `<button data-s="install">${SVG('<path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/>')}<span>Install the app</span></button>`}
+      <button data-s="pw">${SVG('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>')}<span>Change password</span></button>
+      <button data-s="out" class="danger">${SVG('<path d="M15 4h4v16h-4"/><path d="M10 8l-4 4 4 4M6 12h10"/>')}<span>Sign out</span></button></div>
+    <div class="sheet-tip" hidden>${ios ? 'On iPhone: tap the <b>Share</b> button in Safari, then <b>Add to Home Screen</b>.' : 'Open your browser menu (⋮) and tap <b>Install app</b> or <b>Add to Home screen</b>.'}</div></div>`;
+  sh.hidden = false; document.body.classList.add('sheet-open');
+  sh.onclick = async e => {
+    if (e.target.dataset.x) return closeSheet();
+    const t = e.target.closest('[data-tab]'); if (t) { closeSheet(); return go(t.dataset.tab); }
+    const b = e.target.closest('[data-s]'); if (!b) return; const k = b.dataset.s;
+    if (k === 'out') { closeSheet(); logout(); } else if (k === 'pw') { closeSheet(); changePassword(); }
+    else if (k === 'order') { closeSheet(); newOrderForm(); }
+    else if (k === 'install') { if (INSTALL) { INSTALL.prompt(); try { await INSTALL.userChoice; } catch (_) {} INSTALL = null; closeSheet(); } else $('.sheet-tip', sh).hidden = false; }
+  };
+}
+/* Tables become stacked cards on phones: each cell gets its column name as a label. */
+function cardify(root) {
+  $$('table', root).forEach(tb => {
+    if (tb.dataset.cf || tb.classList.contains('heat')) return;
+    const hs = $$('thead th', tb).map(th => th.textContent.trim()); if (!hs.length) return;
+    tb.dataset.cf = '1'; tb.classList.add('cards');
+    $$('tbody tr', tb).forEach(tr => $$('td', tr).forEach((td, i) => { if (hs[i]) td.dataset.l = hs[i]; }));
+  });
+}
+new MutationObserver(() => { cardify(document); }).observe(document.documentElement, { childList: true, subtree: true });
 function shell() {
   const groups = NAV.map(([g, items]) => {
     const list = items.filter(([k]) => k !== 'team' || can('admin'));
@@ -139,14 +176,17 @@ function shell() {
       <div class="quick-add"><button class="btn" data-a="add">+ Add enquiry</button></div>${groups}
       <div class="me"><div class="nm">${esc(S.me.name)}</div><div class="rl">${esc(S.me.role)}</div><button data-a="pw">Change password</button><button data-a="out">Sign out</button></div></aside>
     <div class="scrim" data-a="menu"></div>
-    <div class="content"><div class="mtop"><button class="burger" data-a="menu" aria-label="Menu">${SVG('<path d="M4 7h16M4 12h16M4 17h16"/>')}</button><img src="/assets/wordmark-on-dark.svg" alt="BRANDEEZE"><button class="add" data-a="add">+ Enquiry</button></div>
-      <main id="view"></main></div></div>`;
-  $$('.side, .mtop, .scrim').forEach(el => el.addEventListener('click', e => {
+    <div class="content"><div class="mtop"><img src="/assets/wordmark-on-dark.svg" alt="BRANDEEZE"><button class="add" data-a="add">+ Enquiry</button></div>
+      <main id="view"></main></div></div>
+    <nav class="tabbar" aria-label="Main">${TABBAR.map(([k, l, ic]) => `<button data-tab="${k}" class="${S.tab === k ? 'on' : ''}">${SVG(ic)}<span>${l}</span>${k === 'enquiries' ? '<i class="tb-badge" data-badge="enquiries" hidden></i>' : ''}</button>`).join('')}
+      <button data-a="more">${SVG('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>')}<span>More</span></button></nav>`;
+  $$('.side, .mtop, .scrim, .tabbar').forEach(el => el.addEventListener('click', e => {
     const t = e.target.closest('[data-tab]'); if (t) { document.body.classList.remove('nav-open'); return go(t.dataset.tab); }
     const a = e.target.closest('[data-a]'); if (!a) return;
     const k = a.dataset.a;
     if (k === 'out') logout(); else if (k === 'pw') changePassword(); else if (k === 'add') { document.body.classList.remove('nav-open'); enquiryForm(); }
     else if (k === 'menu') document.body.classList.toggle('nav-open');
+    else if (k === 'more') moreSheet();
   }));
   const h = location.hash.slice(1); if (TABS.some(t => t[0] === h)) S.tab = h;
   go(S.tab);
@@ -162,7 +202,9 @@ function applyRange() {
 }
 function go(tab) {
   S.tab = tab; history.replaceState(null, '', '#' + tab);
-  $$('.nav-item').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  $$('.nav-item, .tabbar [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const mb = $('.tabbar [data-a="more"]'); if (mb) mb.classList.toggle('on', !TABBAR.some(t => t[0] === tab));
+  closeSheet();
   clearInterval(S.liveTimer); if (S.map) { S.map.remove(); S.map = null; }
   S.rkey = RKEY[tab] || 'main'; applyRange();
   const v = $('#view'); v.innerHTML = '<div class="empty">Loading…</div>'; window.scrollTo(0, 0);
@@ -182,7 +224,7 @@ function wireRange(reload) {
 async function badges() {
   try {
     const d = await api('bz_enquiries_list', { p_f: { due: true, from: '2000-01-01' } });
-    const b = $('[data-badge="enquiries"]'); if (b) { b.textContent = d.length; b.hidden = !d.length; }
+    $$('[data-badge="enquiries"]').forEach(b => { b.textContent = d.length; b.hidden = !d.length; });
   } catch (_) {}
 }
 
