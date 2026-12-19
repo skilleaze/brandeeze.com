@@ -314,3 +314,21 @@ dl.kv dd{margin:0}
   .toast{bottom:calc(84px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);text-align:center}
 }
 @media(max-width:900px) and (display-mode:standalone){ .mtop{padding-top:calc(14px + env(safe-area-inset-top))} }
+
+/* iPhone "Add to Home Screen" guide */
+.a2hs{position:fixed;left:0;right:0;bottom:0;z-index:70;padding:0 12px calc(14px + env(safe-area-inset-bottom));animation:bzup .3s cubic-bezier(.2,.8,.2,1)}
+.a2hs-box{position:relative;background:#fff;color:#1F2235;border-radius:20px;padding:18px 18px 16px;box-shadow:0 20px 60px rgba(31,34,53,.35);max-width:440px;margin:0 auto}
+.a2hs-x{position:absolute;right:10px;top:8px;border:0;background:none;font-size:26px;line-height:1;color:#8A8EA3;cursor:pointer;padding:4px 8px}
+.a2hs-head{display:flex;gap:12px;align-items:center;padding-right:24px}
+.a2hs-head img{width:52px;height:52px;border-radius:12px;flex:none}
+.a2hs-head b{display:block;font-size:16px}
+.a2hs-head span{display:block;font-size:13px;color:#5A5F75;line-height:1.4;margin-top:2px}
+.a2hs-warn{background:#FBF3DE;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0 0}
+.a2hs ol{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.a2hs li{display:flex;gap:12px;align-items:center;font-size:14px;line-height:1.4}
+.a2hs li i{flex:none;width:34px;height:34px;border-radius:10px;background:#F3F2F6;display:grid;place-items:center;color:#0A84FF;font-style:normal}
+.a2hs li i svg{width:20px;height:20px}
+.a2hs li i.t{font-size:12px;font-weight:600}
+.a2hs li em{display:block;font-style:normal;font-size:12px;color:#8A8EA3}
+.a2hs-ok{margin-top:14px;width:100%;border:0;border-radius:12px;background:#1F2235;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:13px;cursor:pointer}
+.a2hs-arrow{width:0;height:0;margin:8px auto 0;border-left:10px solid transparent;border-right:10px solid transparent;border-top:12px solid #fff;filter:drop-shadow(0 4px 6px rgba(31,34,53,.25))}

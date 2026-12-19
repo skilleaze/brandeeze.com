@@ -153,9 +153,34 @@ function moreSheet() {
     const b = e.target.closest('[data-s]'); if (!b) return; const k = b.dataset.s;
     if (k === 'out') { closeSheet(); logout(); } else if (k === 'pw') { closeSheet(); changePassword(); }
     else if (k === 'order') { closeSheet(); newOrderForm(); }
-    else if (k === 'install') { if (INSTALL) { INSTALL.prompt(); try { await INSTALL.userChoice; } catch (_) {} INSTALL = null; closeSheet(); } else $('.sheet-tip', sh).hidden = false; }
+    else if (k === 'install') { if (INSTALL) { INSTALL.prompt(); try { await INSTALL.userChoice; } catch (_) {} INSTALL = null; closeSheet(); } else if (IOS) { closeSheet(); iosGuide(true); } else $('.sheet-tip', sh).hidden = false; }
   };
 }
+/* iPhone / iPad: Apple does not let any website add itself to the Home Screen, so we show a short visual guide
+   automatically (once a week until it is installed or dismissed) and from More → Install the app. */
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function iosGuide(force) {
+  if (!IOS || standalone() || document.querySelector('.a2hs')) return;
+  if (!force) { let t = 0; try { t = +localStorage.getItem('bz_a2hs') || 0; } catch (_) {} if (Date.now() - t < 7 * 864e5) return; }
+  const ua = navigator.userAgent, inApp = /FBAN|FBAV|Instagram|Line\/|WhatsApp|Snapchat|LinkedInApp|GSA\//.test(ua);
+  const shareIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+  const addIc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  const el = document.createElement('div'); el.className = 'a2hs';
+  el.innerHTML = `<div class="a2hs-box" role="dialog" aria-label="Add Brandeeze to your Home Screen">
+    <button class="a2hs-x" aria-label="Close">×</button>
+    <div class="a2hs-head"><img src="/admin/icons/apple-touch-icon.png" alt=""><div><b>Get the Brandeeze app</b><span>Add it to your Home Screen: it opens full screen, like an app.</span></div></div>
+    ${inApp ? `<p class="a2hs-warn">You're inside another app's browser. Tap <b>···</b> and choose <b>Open in Safari</b> first.</p>` : ''}
+    <ol>
+      <li><i>${shareIc}</i><span>Tap <b>Share</b> in Safari's toolbar <em>(on newer iPhones, tap <b>···</b> first, then <b>Share</b>)</em></span></li>
+      <li><i>${addIc}</i><span>Scroll down and tap <b>Add to Home Screen</b></span></li>
+      <li><i class="t">Add</i><span>Tap <b>Add</b> at the top right. Done.</span></li>
+    </ol>
+    <button class="a2hs-ok">Got it</button></div>`;
+  const close = () => { try { localStorage.setItem('bz_a2hs', Date.now()); } catch (_) {} el.remove(); };
+  el.querySelector('.a2hs-x').onclick = close; el.querySelector('.a2hs-ok').onclick = close;
+  document.body.appendChild(el);
+}
+setTimeout(() => iosGuide(false), 1800);
 /* Tables become stacked cards on phones: each cell gets its column name as a label. */
 function cardify(root) {
   $$('table', root).forEach(tb => {
