@@ -46,6 +46,7 @@ cbody = nav + """
 </main>
 """ + footer + """
 <script src="/assets/site.js" defer></script>
+<script src="/assets/bz-track.js" defer></script>
 </body>
 </html>
 """

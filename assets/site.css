@@ -253,3 +253,7 @@ legend{padding:0;font-size:24px;letter-spacing:-.025em;color:var(--cink)}
 @media (max-width:980px){.wk-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:640px){.wk-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}.wk-tabs::-webkit-scrollbar{display:none}.wk-tab{white-space:nowrap}.wk-grid{grid-template-columns:1fr}.wk-body h3{font-size:20px}}
 @media (max-width:640px){.wk-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px}.wk-grid::-webkit-scrollbar{display:none}.wk{flex:0 0 84%;scroll-snap-align:start}.wk:hover{transform:none}}
+
+/* contact form: honeypot + done states */
+.cc-form .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.cc-done .m-mail{display:none}.cc-done[data-mode="mail"] .m-mail{display:block}.cc-done[data-mode="mail"] .m-sent{display:none}

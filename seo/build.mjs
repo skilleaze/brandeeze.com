@@ -92,6 +92,7 @@ function foot() {
   return `</main>
 ${FOOTER}
 <script src="/assets/site.js" defer></script>
+<script src="/assets/bz-track.js" defer></script>
 </body>
 </html>`;
 }
@@ -346,7 +347,7 @@ function write(url, html) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
-const SKIP = new Set(["seo", "dist", ".git", "node_modules", ".vercel", ".github"]);
+const SKIP = new Set(["seo", "dist", ".git", "node_modules", ".vercel", ".github", "supabase"]);
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(ROOT)) if (!SKIP.has(f)) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
@@ -387,7 +388,7 @@ urls.push("/work", ...WORK.map((w) => "/work/" + w.slug), "/contact");
 const IMGS = Object.fromEntries(WORK.map((w) => ["/work/" + w.slug, [`/assets/og/work-${w.slug}.jpg`, ...w.images]]));
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod>${(IMGS[u] || []).map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot"];
-fs.writeFileSync(path.join(OUT, "robots.txt"), `# Brandeeze welcomes search engines and AI assistants.\nUser-agent: *\nAllow: /\nDisallow: /classic\nDisallow: /Home.dc.html\nDisallow: /Home%20v1.dc.html\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /`).join("\n\n")}\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), `# Brandeeze welcomes search engines and AI assistants.\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /classic\nDisallow: /Home.dc.html\nDisallow: /Home%20v1.dc.html\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin`).join("\n\n")}\n\nSitemap: ${SITE}/sitemap.xml\n`);
 // llms.txt (summary for AI assistants) and llms-full.txt (detail)
 const llms = `# Brandeeze
 

@@ -238,6 +238,7 @@
             <label class="f"><span>Work email</span><input name="email" type="email" autocomplete="email" required></label>
             <label class="f"><span>Phone <em>(optional)</em></span><input name="phone" type="tel" autocomplete="tel"></label>
             <label class="f"><span>Company <em>(optional)</em></span><input name="company" autocomplete="organization"></label>
+            <label class="hp" aria-hidden="true"><span>Website</span><input name="website" tabindex="-1" autocomplete="off"></label>
             <label class="f full"><span>Project brief</span><textarea name="brief" rows="4" placeholder="What are you launching or growing, and by when?"></textarea></label>
           </div>
           <p class="err" data-err="2" hidden>Please add your name and a valid email.</p>
@@ -248,9 +249,11 @@
         </div>
         <div class="cc-step cc-done" data-step="3" hidden>
           <span class="done-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5 10 17 19 7"/></svg></span>
-          <h3>Your enquiry is ready.</h3>
+          <div class="m-sent"><h3>Thank you. We've got it.</h3>
+          <p>Your enquiry has reached our team, and we'll be in touch soon.</p></div>
+          <div class="m-mail"><h3>Your enquiry is ready.</h3>
           <p>Your email app has opened with your brief filled in. Press send and we'll take it from there.</p>
-          <p class="small">Nothing opened? Email us at <a href="mailto:hello@brandeeze.com">hello@brandeeze.com</a><span class="wa-only" hidden> or <a class="wa-send" href="#" target="_blank" rel="noopener">send it on WhatsApp</a></span>.</p>
+          <p class="small">Nothing opened? Email us at <a href="mailto:hello@brandeeze.com">hello@brandeeze.com</a><span class="wa-only" hidden> or <a class="wa-send" href="#" target="_blank" rel="noopener">send it on WhatsApp</a></span>.</p></div>
           <button class="btn btn-ghost-d" type="button" data-reset>Start a new enquiry</button>
         </div>
       </form>
@@ -302,5 +305,6 @@
 
 
 <script src="/assets/site.js" defer></script>
+<script src="/assets/bz-track.js" defer></script>
 </body>
 </html>

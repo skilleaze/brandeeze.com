@@ -108,8 +108,26 @@
       var msg = buildMsg(d);
       var subject = "Project enquiry: " + picked().join(", ") + " (" + d.name + ")";
       if (WA) { var ws = form.querySelector(".wa-send"); if (ws) ws.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg); }
-      window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
-      show(3);
+      var done = form.querySelector(".cc-done");
+      var mail = function () {
+        if (done) done.setAttribute("data-mode", "mail");
+        window.location.href = "mailto:" + email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+        show(3);
+      };
+      // Save the enquiry straight into the Brandeeze admin (CRM). Email is the fallback if this fails.
+      var ss = function (k) { try { return sessionStorage.getItem(k) || ""; } catch (x) { return ""; } };
+      var src = {}; try { src = JSON.parse(ss("bz_src") || "{}"); } catch (x) {}
+      var btn = form.querySelector('[type="submit"]'); if (btn) btn.disabled = true;
+      var K = "sb_publishable_m8RvHOepsDfqbMQxLDH_NA_qfv6Vc5G";
+      fetch("https://ojshkwpvkzrkiwannqkk.supabase.co/rest/v1/rpc/bz_web_enquiry", {
+        method: "POST", headers: { "Content-Type": "application/json", apikey: K, Authorization: "Bearer " + K },
+        body: JSON.stringify({ p: { name: d.name, email: d.email, phone: d.phone, company: d.company, service: picked().join(", "), type: d.company ? "Company" : "",
+          message: d.brief, sid: ss("bz_sid"), hp: form.website ? form.website.value : "", src: src.src || "", med: src.med || "", camp: src.camp || "",
+          term: src.term || "", ref: ss("bz_ref"), page: location.pathname } })
+      }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(function () { if (done) done.setAttribute("data-mode", "sent"); show(3); })
+        .catch(mail)
+        .then(function () { if (btn) btn.disabled = false; });
     });
   });
 
