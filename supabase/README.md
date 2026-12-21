@@ -10,3 +10,7 @@ Same design as the Liveeze admin (lz_*), with its own bz_* tables and functions.
 - Logins are our own (bz_users, bcrypt, 30-day tokens). First visit to /admin creates the owner account.
 - Public site: assets/bz-track.js -> bz_track (visitors), contact form -> bz_web_enquiry (CRM).
 - Keywords: edge function bz-gsc (functions/bz-gsc), uses the shared GSC_SERVICE_ACCOUNT secret; optional BZ_GSC_SITE.
+- Skilleaze HQ link (20 Dec 2026, same as Liveeze): HQ's Puttur team adds BRANDEEZE orders/enquiries in HQ; HQ's edge function
+  liveeze-sync copies them here with bz_hq_sync (ids HQ-<id>, source "Skilleaze Puttur") as the website admin account hq-bridge,
+  pushes the Puttur team list to bz_settings.puttur_staff (bz_hq_staff), and reads the Puttur office ad spend back (bz_hq_ads).
+  Ad expenses have an Office (Brandeeze / Puttur office) and, for Puttur office, a Sales agent (bz_ad_spend.office/agent/agent_name).
