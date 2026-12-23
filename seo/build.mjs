@@ -347,7 +347,7 @@ function write(url, html) {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, "index.html"), html);
 }
-const SKIP = new Set(["seo", "dist", ".git", "node_modules", ".vercel", ".github", "supabase"]);
+const SKIP = new Set(["studio", "seo", "dist", ".git", "node_modules", ".vercel", ".github", "supabase"]);
 fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(ROOT)) if (!SKIP.has(f)) fs.cpSync(path.join(ROOT, f), path.join(OUT, f), { recursive: true });
