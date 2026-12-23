@@ -1,0 +1,21 @@
+# Brandeeze daily content run
+
+Goal: one carousel and one reel go out on Brandeeze every day (Instagram, Facebook, YouTube Shorts for reels), without waiting for approval. Content gives real value first (tips, prompts, checklists), uses light humour, and ends with a comment-to-get keyword.
+
+## Fixed facts
+- Repo: skilleaze/brandeeze.com. Work on branch `redesign-3d`, then push the same commit to `main` (fast-forward only, never force). Vercel deploys `main` to brandeeze.com. If only a preview deploys, push an empty commit to main.
+- `studio/` is not deployed (it is skipped in `seo/build.mjs`). Public media goes in `media/`.
+- Posteeze: always call `switchBusiness("BRANDEEZE")` first. Channels: Instagram `cmxxd5ctb0009me70845zrbp0`, Facebook `cmxxd6byc000bme7002hfli0e`, YouTube `cmxxdfobg000dme70jtpdannx`. TikTok `cmxxdnzlr000fme709by9hik6` only if it shows as connected and healthy. Never post Brandeeze content to LIVEEZE or any other business.
+- Times (UTC): carousel 09:00, reel 10:00 (13:00 and 14:00 Dubai).
+- Comment keywords (each has a free resource on brandeeze.com/resources): PROMPTS (50 AI prompts PDF), WEBSITE (30-point website checklist), BRAND (brand starter kit), CONTENT (30-day content plan), AUTOMATE (WhatsApp automation templates), FREE (free 20-minute consultation, /contact). Only use these keywords unless a new resource page and PDF are added in the same run (`/home/claude/res`-style: add to `resources/`).
+- Every caption says "Voices and visuals created with AI." (reels) or "Visuals created with AI." (carousels). No fake reviews, no invented statistics, no guaranteed results, no real people's names or competitor brands in scripts.
+
+## Each run
+1. **Health check.** `postsListTool` for the last 2 days: if any Brandeeze post is ERROR, re-post it once with the same content (type `now`). Note failures.
+2. **Research (5-8 searches).** What launched or changed this week in Instagram/Meta, Google search and AI search, AI tools for small businesses, WhatsApp Business, website/SEO. Also look at what kinds of reels from marketing agencies and business-tip creators are performing (formats, hooks, humour styles). Never copy; get inspired and make it better and specific to small business owners in India and the UAE.
+3. **Reel for 14 days ahead.** Check `studio/scripts.py` for the latest `date`; add ONE new script for the next date (if that date already has one, skip to step 5). Format: `O` business owner (funny, relatable), `B` Brandeeze strategist; 8-11 lines; a joke in the first 3 lines; 3 concrete tips, each with a card `(kind, title, 'phrase, phrase, phrase')` where kind is one of checklist, chat, browser, dash, notif, grid; last line asks to comment the keyword. Topic must not repeat an existing hook. Prefer a timely angle from step 2.
+4. **Render.** `pip install --break-system-packages -q kokoro-onnx soundfile` (free open-source Kokoro voices). `cd studio && python3 make.py <slug> --preview` then view 3-4 preview JPGs from `studio/out/` to check nothing overlaps; fix and re-run. Then `python3 make.py <slug>` (about 2 minutes). Copy `studio/out/<slug>.mp4` to `media/reels-daily/`.
+5. **Carousel buffer.** If the carousel queue (09:00 posts) has fewer than 14 future days, create the next carousel: add an entry to `studio/carousel/daily.json` (same fields as existing entries; `day` = next index, `lay` rotating classic, behind, editorial, bold, fullbleed, split; `ckw`/`gift` from the keyword list), make one image (Dreamina `seedream_5.0_lite` if credits allow, else reuse a fitting image in `studio/carousel/gen/jpg/`), run `python3 dgen.py && python3 drender.py NN-slug`, view the 7 slides, copy them to `media/daily/NN-slug/`.
+6. **Publish files.** Commit, push to `redesign-3d` and `main`, wait ~90 s, confirm the new media URLs return 200.
+7. **Schedule.** Reel: `cd studio && python3 captions.py <slug>` prints the Posteeze JSON (3 posts, 10:00 UTC). Carousel: IG + FB at 09:00 UTC with caption: hook, one-line summary, "Save this…", "💬 Comment "KW" and we’ll DM you …", "More free guides: brandeeze.com/resources", "Visuals created with AI.", hashtags.
+8. **Log.** Append one line to `studio/LOG.md`: date, what was scheduled, failures, one insight from research. Commit and push.

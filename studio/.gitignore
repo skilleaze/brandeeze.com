@@ -1,3 +1,6 @@
 out/
 .tts/
 __pycache__/
+dhtml/
+dout/
+djobs.json
