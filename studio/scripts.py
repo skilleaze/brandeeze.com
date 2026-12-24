@@ -171,4 +171,16 @@ SCRIPTS = [
    ('O', "Can you check where I stand?"),
    ('B', "Sure. Comment FREE and we'll book you a free twenty minute check-up call."),
   ]},
+ {'slug': 'r15-ai-label', 'date': '2027-01-06', 'kw': 'CONTENT', 'hook': 'Your AI photo got zero reach. Here is why',
+  'lines': [
+   ('O', "I made a gorgeous AI photo of my cafe. Zero reach."),
+   ('B', "Did you label it as AI?"),
+   ('O', "Label it? Then people will know!"),
+   ('B', "That's the point. Instagram now holds back realistic AI posts without a label from people who don't follow you."),
+   ('B', "Tip one. Turn on the AI label before you share. It's one switch.", ('browser', 'Turn on the AI label', 'Before you share, One switch')),
+   ('B', "Tip two. Never use AI for fake customers or fake reviews. Real proof only.", ('checklist', 'No fake people', 'No fake customers, No fake reviews, Real proof only')),
+   ('B', "Tip three. Mix it. AI for ideas and backgrounds. Your phone for your real product and team.", ('grid', 'Mix AI and real', 'AI for ideas, Real product, Real team')),
+   ('O', "So being honest keeps me in the game?"),
+   ('B', "Exactly. Comment CONTENT and I'll send you our free thirty day content plan."),
+  ]},
 ]
