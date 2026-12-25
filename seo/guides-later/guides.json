@@ -1,0 +1,25 @@
+{
+ "pages": "../..",
+ "folder": true,
+ "slash": "",
+ "site": "https://brandeeze.com",
+ "closed": [
+  "best-forex-trading-course",
+  "best-study-abroad-consultants",
+  "best-recruitment-agency-in-dubai"
+ ],
+ "cards": {
+  "best-venture-studio-for-startups": "<div class=\"cp-card\"><h3><a href=\"/guides/best-venture-studio-for-startups\">Best venture studio for startups: what to check first</a></h3><p>Sometimes a logo is not the first thing a new business needs. If you have an idea and no team, read about venture studios.</p></div>",
+  "best-sketch-to-3d-software": "<div class=\"cp-card\"><h3><a href=\"/guides/best-sketch-to-3d-software\">Best sketch to 3D software: a clear guide</a></h3><p>Builders and architects need content like everyone else. A walk through made from a plan is a strong place to start.</p></div>",
+  "best-ai-consultancy-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-ai-consultancy-in-dubai\">Best AI consultancy in Dubai: what matters</a></h3><p>Marketing automation is one step. If the whole company runs on paper, a consultancy should look at it first.</p></div>",
+  "best-career-advisory-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-career-advisory-in-dubai\">Best career advisory in Dubai: what to check first</a></h3><p>Applying for creative work? If your profile does not show what you can do, ask someone to look at all of it.</p></div>",
+  "best-job-site-for-gulf-jobs": "<div class=\"cp-card\"><h3><a href=\"/guides/best-job-site-for-gulf-jobs\">Best job site for Gulf jobs: a practical guide</a></h3><p>Marketing jobs in the Gulf attract many people from our coast. Use a board that sends you to the real employer.</p></div>",
+  "best-free-cv-maker": "<div class=\"cp-card\"><h3><a href=\"/guides/best-free-cv-maker\">Best free CV maker: questions to ask</a></h3><p>Applying to an agency? Keep the CV simple and let the work links speak.</p></div>",
+  "best-ai-job-search-tools": "<div class=\"cp-card\"><h3><a href=\"/guides/best-ai-job-search-tools\">Best AI job search tools: a clear guide</a></h3><p>Creative jobs hide behind strange titles. Matching tools can uncover some of them.</p></div>",
+  "best-food-suppliers-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-food-suppliers-in-dubai\">Best food suppliers in Dubai: a practical guide</a></h3><p>A restaurant brand lives on the plate as well. Steady suppliers keep the promise that the advert makes.</p></div>",
+  "best-online-shopping-site-in-india": "<div class=\"cp-card\"><h3><a href=\"/guides/best-online-shopping-site-in-india\">Best online shopping site in India: questions to ask</a></h3><p>Local makers can reach all of India online. See what buyers look for before you open a store.</p></div>",
+  "best-forex-trading-course": "<div class=\"cp-card\"><h3><a href=\"/guides/best-forex-trading-course\">Best forex trading course: how to choose</a></h3><p>Marketing can make trading look easy. If you want to learn, choose a course that talks about loss.</p></div>",
+  "best-study-abroad-consultants": "<div class=\"cp-card\"><h3><a href=\"/guides/best-study-abroad-consultants\">Best study abroad consultants: a clear guide</a></h3><p>Colleges and consultants advertise a lot. Here is how students can look behind the poster.</p></div>",
+  "best-recruitment-agency-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-recruitment-agency-in-dubai\">Best recruitment agency in Dubai: what matters</a></h3><p>We help companies look like good places to work. A recruitment agency helps them fill the chairs.</p></div>"
+ }
+}

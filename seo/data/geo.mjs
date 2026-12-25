@@ -214,6 +214,7 @@ export const CITIES = [
   C("mumbai", "Mumbai", "IN", null, ["finance", "media", "real-estate", "retail", "ecommerce"], "India's financial and entertainment capital, and one of its most competitive ad markets"),
   C("delhi", "Delhi", "IN", null, ["retail", "education", "real-estate", "healthcare", "ecommerce"], "the national capital region, with enormous consumer demand and fierce competition"),
   C("bangalore", "Bangalore", "IN", null, ["tech", "startups", "ecommerce", "education"], "India's startup and tech capital, where SaaS and consumer brands fight for attention"),
+  C("mangalore", "Mangalore", "IN", null, ["education", "healthcare", "logistics", "food"], "a port city on the Karnataka coast known for its colleges, hospitals and seafood, and the city where our team is based"),
   C("hyderabad", "Hyderabad", "IN", null, ["tech", "healthcare", "real-estate", "education"], "a booming tech and pharma city with fast-growing real estate"),
   C("chennai", "Chennai", "IN", null, ["manufacturing", "automotive", "healthcare", "tech"], "an industrial and automotive powerhouse with a strong services sector"),
   C("pune", "Pune", "IN", null, ["tech", "automotive", "education", "manufacturing"], "a tech, automotive and education hub with a young population"),

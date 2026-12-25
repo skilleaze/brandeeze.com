@@ -21,7 +21,8 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const KEEP = new Set(["WhatsApp", "Google", "Meta", "Ads", "Instagram", "Facebook", "Shopify", "Arabic", "English"]);
 const lc = (s) => s.split(" ").map((w) => KEEP.has(w) || /[A-Z].*[A-Z]/.test(w) ? w : w.toLowerCase()).join(" ");
-const TOPIC = { "creative-agency": "creative work", "crm-consultancy": "CRM", "data-analytics-consultancy": "data and analytics", "meta-ads-agency": "Meta ads" };
+const TOPIC = { "creative-agency": "creative work", "crm-consultancy": "CRM", "data-analytics-consultancy": "data and analytics", "social-media-autopilot": "social media automation", "meta-ads-agency": "Meta ads" };
+const an = (s) => /^(AI|SEO|e-|influencer)/i.test(s) ? "an" : "a";
 const topicOf = (svc) => TOPIC[svc.slug] || lc(svc.name.replace(/ (agency|company|consultancy)$/i, ""));
 function hash(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
 function rng(seed) { let a = hash(seed); return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
@@ -100,7 +101,7 @@ const crumbs = (items) => `<nav class="crumbs" aria-label="Breadcrumb">${items.m
 const crumbSchema = (items) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 const ORG = { "@type": ["ProfessionalService", "Organization"], "@id": SITE + "/#org", name: "Brandeeze", url: SITE + "/", logo: SITE + "/assets/wordmark-on-dark.svg", image: SITE + "/assets/og-image.jpg", email: "hello@brandeeze.com", slogan: "Brands people choose.",
   description: "Brandeeze is a creative and marketing agency for branding, video and content, SEO and performance marketing, social media, automation and web and software.",
-  knowsAbout: ["Branding", "Logo design", "Video production", "SEO", "Local SEO", "Google Ads", "Meta ads", "Performance marketing", "Social media marketing", "Marketing automation", "WhatsApp automation", "CRM", "AI automation", "Web design", "E-commerce development", "Software development", "Data analytics"],
+  knowsAbout: ["Branding", "Logo design", "Video production", "SEO", "Local SEO", "Google Ads", "Meta ads", "Performance marketing", "Social media marketing", "Social media automation", "AI video production", "Marketing automation", "WhatsApp automation", "CRM", "AI automation", "Web design", "E-commerce development", "Software development", "Data analytics"],
   areaServed: [{ "@type": "Place", name: "Worldwide" }, { "@type": "Country", name: "United Arab Emirates" }, { "@type": "Country", name: "Saudi Arabia" }, { "@type": "Country", name: "Qatar" }, { "@type": "Country", name: "India" }],
   contactPoint: { "@type": "ContactPoint", contactType: "sales", email: "hello@brandeeze.com", availableLanguage: ["English", "Arabic"] },
   address: { "@type": "PostalAddress", addressLocality: "Mangalore", addressRegion: "Karnataka", addressCountry: "IN" } };
@@ -114,17 +115,18 @@ const bars = () => `<div class="bars" aria-hidden="true">${"<i></i>".repeat(6)}<
 
 /* ---------------- service × city page ---------------- */
 function servicePage(svc, city) {
-  const ctx = ctxFor(city), co = ctx.co, g = GROUPS[svc.group];
+  const ctx = ctxFor(city), co = ctx.co;
+  // a service can replace its group's steps and FAQs with its own
+  const g = { ...GROUPS[svc.group], ...(svc.steps && { steps: svc.steps }), ...(svc.groupFaqs && { faqs: svc.groupFaqs }) };
   const r = rng(svc.slug + "@" + city.slug);
   const F = (s) => fill(s, city, ctx);
   const url = `/${city.slug}/${svc.slug}`;
   const sName = svc.name, sLow = lc(svc.name), topic = topicOf(svc);
   const layout = Math.floor(r() * 3), order = Math.floor(r() * 3);
 
-  const titles = [`${sName} in ${city.name} | Brandeeze`, `${city.name} ${sLow} | Brandeeze`, `${sName} in ${city.name}, ${cap(co.short)} | Brandeeze`];
-  const title = pick(r, city.name === co.short || city.name === "Singapore" || city.name === "Hong Kong" ? titles.slice(0, 2) : titles);
-  const h1s = [`${sName} in ${city.name}`, `${sName} in ${city.name} for brands that want to grow`, `${sName} serving ${city.name}`, `${city.name}'s ${sLow} partner`];
-  const h1 = pick(r, h1s);
+  // Page name = the keyword: same words in the address, title and heading (/city/keyword)
+  const title = `${sName} in ${city.name} | Brandeeze`;
+  const h1 = `${sName} in ${city.name}`;
   const lead = F(pick(r, svc.leads));
   const deliver = shuffle(r, svc.deliver).slice(0, 5 + Math.floor(r() * 2));
   const desc = trim(`${lead} ${deliver.slice(0, 2).map((d) => d[0]).join(", ")} and clear reporting. Free consultation.`, 158);
@@ -140,7 +142,7 @@ function servicePage(svc, city) {
   const faqs = [];
   svc.faqs.forEach((f) => faqs.push([F(f[0]), F(f[1])]));
   g.faqs.forEach((f) => faqs.push([F(f[0]), F(f[1])]));
-  if (!svc.faqs.some((f) => /best/i.test(f[0])))
+  if (!svc.noBest && !svc.faqs.some((f) => /best/i.test(f[0])))
     faqs.push([`How do I choose the best ${sLow} in ${city.name}?`, `Shortlist providers who can show results for businesses like yours, explain exactly what they will do in the first 90 days and report on leads and revenue rather than vanity metrics. Ask how they handle ${city.name}'s market specifically: ${lc(co.search)}`]);
   if (city.slug === "dubai") faqs.push(["Do you work with businesses in Dubai?", "Yes. We work with brands across Dubai and the UAE, run kick-offs and reviews on video calls, and travel for workshops and shoots when a project needs it."]);
   else if (ctx.local) faqs.push([`Do you work with businesses in ${city.name}?`, `Yes. ${ctx.tz.long} We share progress in real time and keep one lead on your account from start to finish.`]);
@@ -162,7 +164,7 @@ function servicePage(svc, city) {
     <div><span class="label">${pick(r, ["What's included", "Deliverables", "Scope"])}</span><h2 class="h2">${esc(pick(r, [`Our ${topic} services in ${city.name}`, `What you get`, `Everything ${topic} should include`]))}</h2><p class="muted">${esc(pick(r, ["Every engagement is scoped to your goals. These are the building blocks we combine.", "Pick what you need now and add the rest as you grow.", `One team delivers all of it, so nothing gets lost between suppliers.`]))}</p></div>
     <ol class="deliver">${deliver.map((d, i) => `<li><span class="n">${String(i + 1).padStart(2, "0")}</span><div><h3>${esc(F(d[0]))}</h3><p>${esc(F(d[1]))}</p></div></li>`).join("")}</ol></div></section>`;
   S.process = (bg) => `<section class="sec ${bg}"><div class="wrap">
-    <span class="label">${pick(r, ["Process", "How it works", "How we work"])}</span><h2 class="h2">${esc(pick(r, ["Four steps. No guesswork.", "From first call to results", `How a ${topic} project runs`]))}</h2>
+    <span class="label">${pick(r, ["Process", "How it works", "How we work"])}</span><h2 class="h2">${esc(pick(r, ["Four steps. No guesswork.", "From first call to results", `How ${an(topic)} ${topic} project runs`]))}</h2>
     <div class="steps">${g.steps.map((s, i) => `<div class="step" style="--w:${(i + 1) * 25}%"><span class="n">0${i + 1}</span><h3>${esc(s[0])}</h3><p>${esc(F(s[1]))}</p></div>`).join("")}</div></div></section>`;
   S.local = (bg) => `<section class="sec ${bg}"><div class="wrap grid2">
     <div><span class="label">${esc(city.name)}</span><h2 class="h2">${esc(pick(r, [`Working with us from ${city.name}`, `${city.name} at a glance`, `What makes ${city.name} different`]))}</h2></div>
@@ -388,7 +390,7 @@ urls.push("/work", ...WORK.map((w) => "/work/" + w.slug), "/contact");
 const IMGS = Object.fromEntries(WORK.map((w) => ["/work/" + w.slug, [`/assets/og/work-${w.slug}.jpg`, ...w.images]]));
 fs.writeFileSync(path.join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${urls.map((u) => `<url><loc>${SITE}${u}</loc><lastmod>${TODAY}</lastmod>${(IMGS[u] || []).map((i) => `<image:image><image:loc>${SITE}${i}</image:loc></image:image>`).join("")}</url>`).join("\n")}\n</urlset>\n`);
 const AI_BOTS = ["GPTBot", "OAI-SearchBot", "ChatGPT-User", "ClaudeBot", "Claude-User", "Claude-SearchBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "Bingbot", "CCBot"];
-fs.writeFileSync(path.join(OUT, "robots.txt"), `# Brandeeze welcomes search engines and AI assistants.\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /classic\nDisallow: /Home.dc.html\nDisallow: /Home%20v1.dc.html\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin`).join("\n\n")}\n\nSitemap: ${SITE}/sitemap.xml\n`);
+fs.writeFileSync(path.join(OUT, "robots.txt"), `# Brandeeze welcomes search engines and AI assistants.\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /classic\nDisallow: /Home.dc.html\nDisallow: /Home%20v1.dc.html\n\n${AI_BOTS.map((b) => `User-agent: ${b}\nAllow: /\nDisallow: /admin`).join("\n\n")}\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap-guides.xml\n`);
 // llms.txt (summary for AI assistants) and llms-full.txt (detail)
 const llms = `# Brandeeze
 
