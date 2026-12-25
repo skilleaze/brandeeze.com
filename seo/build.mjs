@@ -234,7 +234,7 @@ function cityHub(city) {
   const groups = GROUP_ORDER.map((gk) => [GROUPS[gk].label, SERVICES.filter((s) => s.group === gk)]);
   const html = head({ title, desc, url, og: `/assets/og/city-${city.slug}.jpg`, schema: { "@context": "https://schema.org", "@graph": [ORG, crumbSchema(crumbItems),
       { "@type": "CollectionPage", name: title, url: SITE + url, dateModified: TODAY, about: { "@type": "City", name: city.name } }] } }) +
-    withPh(`<section class="hero h-giant"><div class="ghost" aria-hidden="true">${esc(city.name)}</div><div class="wrap">${crumbs(crumbItems)}<span class="label">${esc(cap(co.short))} · ${esc(co.region)}</span><h1>Marketing agency in ${esc(city.name)}</h1><div class="grid2 end"><p class="lead">${esc(`Branding, content, SEO, paid media, social, automation and web for ${city.name} businesses, delivered by one team.`)}</p><div class="ctas"><a class="btn btn-gold" href="/contact">Get a free consultation${ARROW}</a></div></div></div></section>
+    withPh(`<section class="hero h-giant"><div class="ghost" aria-hidden="true">${esc(city.name)}</div><div class="wrap">${crumbs(crumbItems)}<span class="label">${esc(cap(co.short))} · ${esc(co.region)}</span><h1>Marketing, branding and SEO in ${esc(city.name)}</h1><div class="grid2 end"><p class="lead">${esc(`Branding, content, SEO, paid media, social, automation and web for ${city.name} businesses, delivered by one team.`)}</p><div class="ctas"><a class="btn btn-gold" href="/contact">Get a free consultation${ARROW}</a></div></div></div></section>
 <section class="sec dark2"><div class="wrap grid2"><div><span class="label">${esc(city.name)}</span><h2 class="h2">Marketing in ${esc(city.name)}</h2></div><div class="prose"><p>${esc(`${city.name} is ${city.angle}. ${cap(co.short)} is ${co.note}.`)}</p><p>${esc(co.search)} ${esc(ctx.tz.long)}</p></div></div></section>
 <section class="sec light"><div class="wrap"><span class="label">Services</span><h2 class="h2">Everything we offer in ${esc(city.name)}</h2>
 <div class="hub">${groups.map(([gl, ss]) => `<div><h3>${esc(gl)}</h3><ul>${ss.map((s) => `<li><a href="/${city.slug}/${s.slug}">${esc(s.name)} in ${esc(city.name)}</a></li>`).join("")}</ul></div>`).join("")}</div></div></section>
@@ -368,6 +368,8 @@ for (const city of CITIES) {
   for (const svc of SERVICES) { const p = servicePage(svc, city); write(p.url, p.html); urls.push(p.url); n++; }
 }
 urls.push("/work", ...WORK.map((w) => "/work/" + w.slug), "/contact");
+// free resources (static pages in /resources)
+if (fs.existsSync(path.join(ROOT, "resources"))) { urls.push("/resources", ...fs.readdirSync(path.join(ROOT, "resources"), { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(ROOT, "resources", e.name, "index.html"))).map((e) => "/resources/" + e.name)); }
 
 /* ---------------- inject case studies into the JS service page ---------------- */
 {
