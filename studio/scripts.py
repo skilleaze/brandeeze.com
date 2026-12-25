@@ -183,4 +183,16 @@ SCRIPTS = [
    ('O', "So being honest keeps me in the game?"),
    ('B', "Exactly. Comment CONTENT and I'll send you our free thirty day content plan."),
   ]},
+ {'slug': 'r16-google-chat', 'date': '2027-01-07', 'kw': 'AUTOMATE', 'hook': 'She found you on Google. Then she had to phone you',
+  'lines': [
+   ('O', "A customer found my salon on Google. Then she had to phone me."),
+   ('B', "And did you pick up?"),
+   ('O', "I was doing a haircut. With both hands."),
+   ('B', "So she booked somewhere else. Let's make your Google profile do the talking."),
+   ('B', "Tip one. Add a chat button to your Google profile, so people can message instead of call.", ('browser', 'Add a chat button', 'Edit profile then Chat')),
+   ('B', "Tip two. Check your booking links. Switch off any booking app you no longer use.", ('checklist', 'Clean up booking links', 'Open Booking, Switch off old apps, Keep the one you use')),
+   ('B', "Tip three. Keep quick replies ready for price, timings and location.", ('chat', 'Quick replies ready', 'Price, Timings, Location')),
+   ('O', "So my phone can stay in my pocket?"),
+   ('B', "Mostly. Comment AUTOMATE and I'll send you our free WhatsApp automation templates."),
+  ]},
 ]
