@@ -224,3 +224,10 @@ main{display:block}
 @keyframes float{50%{transform:rotateY(-18deg) rotateX(8deg) translateY(-6px)}}
 @keyframes mq{to{transform:translateX(-50%)}}
 @keyframes phIn{from{transform:scale(1.12);opacity:.0}to{transform:scale(1.02);opacity:1}}
+/* about page facts */
+.facts{display:grid;grid-template-columns:1fr;gap:0;margin-top:24px;border-top:1px solid rgba(127,127,127,.25)}
+.facts div{display:grid;grid-template-columns:minmax(140px,220px) 1fr;gap:24px;padding:18px 0;border-bottom:1px solid rgba(127,127,127,.25)}
+.facts dt{font-weight:700}.facts dd{margin:0;line-height:1.6}
+@media(max-width:640px){.facts div{grid-template-columns:1fr;gap:6px}}
+.svc-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px 24px;list-style:none;padding:0;margin-top:20px}
+.svc-list a{text-decoration:underline;text-underline-offset:3px}

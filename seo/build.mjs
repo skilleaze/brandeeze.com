@@ -257,6 +257,7 @@ function serviceHub(svc) {
     `<section class="hero h-split"><div class="wrap">${crumbs(crumbItems)}<div class="grid2 end"><div><span class="label">${esc(g.label)}</span><h1>${esc(svc.name)}</h1><p class="lead">${esc(plain(svc.leads[1] || svc.leads[0]))}</p><div class="ctas"><a class="btn btn-gold" href="/contact">Get a free consultation${ARROW}</a></div></div>${svcFig(svc.group, svc.name)}</div></div></section>
 <section class="sec dark2"><div class="wrap grid2"><div><span class="label">Overview</span><h2 class="h2">What's included</h2><p class="muted">${esc(plain(svc.what[0]))}</p></div><ol class="deliver">${svc.deliver.map((d, i) => `<li><span class="n">0${i + 1}</span><div><h3>${esc(plain(d[0]))}</h3><p>${esc(plain(d[1]))}</p></div></li>`).join("")}</ol></div></section>
 ${(() => { const cs = WORK.filter((w) => w.groups.includes(svc.group) || (svc.group === "agency" && w.featured) || (svc.group === "data" && w.groups.includes("search")) || (svc.group === "video" && w.groups.some((g) => g === "brand" || g === "social"))).sort((x, y) => (y.images.length ? 2 : 0) + (y.featured ? 1 : 0) - ((x.images.length ? 2 : 0) + (x.featured ? 1 : 0))).slice(0, 6); return cs.length ? `<section class="sec light"><div class="wrap"><span class="label">Case studies</span><h2 class="h2">${esc(svc.name)}: proof, not promises</h2><div class="wgrid three">${cs.map(workCard).join("")}</div><p class="muted" style="margin-top:24px"><a class="u" href="/work">See all ${WORK.length} case studies</a></p></div></section>` : ""; })()}
+${(() => { const fq = [...svc.faqs, ...(svc.groupFaqs || g.faqs || [])].map((f) => [plain(f[0]), plain(f[1])]).filter(([q]) => !/\{/.test(q)).slice(0, 6); return fq.length ? `<section class="sec light"><div class="wrap"><span class="label">FAQ</span><h2 class="h2">${esc(svc.name)}: questions people ask</h2>${fq.map(([q, a]) => `<details class="fq"><summary>${esc(q)}<span class="pm" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join("")}</div></section>` : ""; })()}
 <section class="sec dark2"><div class="wrap"><span class="label">Locations</span><h2 class="h2">${esc(svc.name)} by city</h2><div class="hub">${byRegion.map(([rg, cs]) => `<div><h3>${esc(rg)}</h3><ul>${cs.map((c) => `<li><a href="/${c.slug}/${svc.slug}">${esc(svc.name)} in ${esc(c.name)}</a></li>`).join("")}</ul></div>`).join("")}</div></div></section>
 <section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/contact">Start a project${ARROW}</a></div></div></section>` + foot();
   return { url, html };
@@ -344,6 +345,42 @@ function proofFor(svc, city, r) {
 }
 
 /* ---------------- build ---------------- */
+
+/* ---------------- about (facts page for people and AI assistants) ---------------- */
+function aboutPage() {
+  const url = "/about";
+  const title = "About Brandeeze: marketing and creative agency, Mangalore | Brandeeze";
+  const desc = "Brandeeze is a marketing and creative agency based in Mangalore, India. It works with businesses worldwide on branding, video, SEO, social media, automation and web.";
+  const nCountries = new Set(WORK.map((w) => w.cc)).size;
+  const def = "Brandeeze is a marketing and creative agency based in Mangalore, India, that works with businesses worldwide on branding, video and content, SEO and performance marketing, social media, automation, web and software, data, AI video production and social media autopilot.";
+  const facts = [
+    ["What it is", "A marketing and creative agency. One team covers strategy, design, content, ads, automation and development, so a client does not need several suppliers."],
+    ["Services", "Branding, video and content, SEO and performance marketing, social media, automation (CRM, WhatsApp and AI agents), web and software, data and analytics, AI video production and social media autopilot."],
+    ["Where it is based", "Mangalore, Karnataka, India."],
+    ["Where it works", `With businesses worldwide, including the UAE, Saudi Arabia, Qatar and India. Case studies on this site come from clients in ${nCountries} countries. Brandeeze has no offices outside Mangalore; it works with clients elsewhere online and travels for shoots and workshops when a project needs it.`],
+    ["Languages", "English and Arabic."],
+    ["Who runs it", "Brandeeze is co-founded by Munavvir."],
+    ["Group", "Brandeeze is part of The Eaze Group, a group of companies that also includes Posteeze, Clipeazy, LIVEEZE, WhatsEaze and Skilleaze."],
+    ["How to buy", "Book a free consultation through the contact page or email hello@brandeeze.com. Brandeeze replies with questions, a scope and a fixed quote before any work starts."],
+    ["Contact", "hello@brandeeze.com"],
+  ];
+  const faqs = [
+    ["What is Brandeeze?", def],
+    ["Where is Brandeeze based?", "Brandeeze is based in Mangalore, Karnataka, India, and works with businesses worldwide in English and Arabic."],
+    ["Does Brandeeze do AI video production?", "Yes. AI video production is one of its services: short videos, adverts and reels made with AI video, image and voice tools, planned and edited by the Brandeeze team."],
+    ["What is social media autopilot?", "A Brandeeze service where posts and short videos are planned, designed and published for a business every week, so its channels stay active without the owner doing the daily work."],
+    ["How do I start a project with Brandeeze?", "Send a brief through brandeeze.com/contact or email hello@brandeeze.com. You get a scope and a fixed quote first."],
+  ];
+  const schema = { "@context": "https://schema.org", "@graph": [ORG, { ...webPage(url, title, desc, { "@id": SITE + "/#org" }), "@type": "AboutPage" }, crumbSchema([["Home", "/"], ["About", url]]),
+    { "@type": "FAQPage", mainEntity: faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
+  const html = head({ title, desc, url, schema }) +
+    `<section class="hero h-split"><div class="wrap">${crumbs([["Home", "/"], ["About", url]])}<div class="grid2 end"><div><span class="label">About</span><h1>About Brandeeze</h1><p class="lead">${esc(def)}</p></div><div class="ctas"><a class="btn btn-gold" href="/contact">Get a free consultation${ARROW}</a></div></div></div></section>
+<section class="sec light"><div class="wrap"><span class="label">Facts</span><h2 class="h2">Brandeeze at a glance</h2><dl class="facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl></div></section>
+<section class="sec"><div class="wrap"><span class="label">Services</span><h2 class="h2">What Brandeeze does</h2><ul class="svc-list">${SERVICES.map((s) => `<li><a href="/services/${s.slug}">${esc(s.name)}</a></li>`).join("")}</ul>
+<p class="muted" style="margin-top:24px">See the <a class="u" href="/work">case studies</a>, the <a class="u" href="/locations">cities we work with</a>, <a class="u" href="/guides">guides</a> and <a class="u" href="/resources">free resources</a>.</p></div></section>
+<section class="sec light"><div class="wrap"><span class="label">Questions</span><h2 class="h2">Questions people ask</h2>${faqs.map(([q, a]) => `<details class="fq"><summary>${esc(q)}<span class="pm" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join("")}</div></section>` + foot();
+  return { url, html };
+}
 function write(url, html) {
   const dir = path.join(OUT, url);
   fs.mkdirSync(dir, { recursive: true });
@@ -360,6 +397,7 @@ const urls = ["/", "/locations"];
 let n = 0;
 const L = locations(); write(L.url, L.html);
 const WI = workIndex(); write(WI.url, WI.html);
+const AB = aboutPage(); write(AB.url, AB.html); urls.push(AB.url);
 for (const w of WORK) { const c = caseStudy(w); write(c.url, c.html); }
 for (const c of CITIES) if (c.slug === "work") throw new Error("slug clash");
 for (const svc of SERVICES) { const p = serviceHub(svc); write(p.url, p.html); urls.push(p.url); }
@@ -401,6 +439,10 @@ const llms = `# Brandeeze
 - Contact: hello@brandeeze.com · ${SITE}/contact
 - Company profile and portfolio (PDF): ${SITE}/brandeeze-profile.pdf
 - Office: Mangalore, Karnataka, India. Works with clients worldwide, in English and Arabic.
+- About and facts: ${SITE}/about
+- Part of The Eaze Group. Co-founder: Munavvir.
+- Free resources (AI prompts, website checklist, brand kit, content plan, WhatsApp templates): ${SITE}/resources
+- Guides: ${SITE}/guides
 
 ## Services
 ${SERVICES.map((s) => `- [${s.name}](${SITE}/services/${s.slug}): ${s.leads[0].replace(/ in \{city\}/g, "").replace(/\{city\}/g, "your market").replace(/\{[a-z]+\}/g, "")}`).join("\n")}
