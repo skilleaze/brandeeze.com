@@ -1,0 +1,72 @@
+# Brandeeze SEO autopilot log
+
+Read `seo/AUTOPILOT.md` first (the rules). This log is the memory between runs: newest entries at the top of "Runs". Never write passwords, keys or customer details here. This folder is not published (`seo/` is skipped in `seo/build.mjs`).
+
+## Needs Muneez
+- **Search Console:** Chrome on the Mac is signed in as sketcheaze@gmail.com, which has no access to brandeeze.com. Muneez to sign in to the Google account that owns muneezahmed.com (or the Skilleaze account), then: add `https://brandeeze.com/` as a URL-prefix property, verify with the HTML file (put it in the repo root, publish, press Verify, never delete it), submit `sitemap.xml` and `sitemap-guides.xml`, inspect + request indexing for: `/`, `/about`, `/mangalore`, `/services/social-media-autopilot`, `/services/ai-video-production`.
+- **Bing Webmaster Tools:** after Search Console, import from Google Search Console; confirm both sitemaps came across.
+- **Business listings:** approve the list and text below (one yes covers the list). Google Business Profile needs: does Brandeeze meet customers in person in Mangalore, and the real street address.
+- **Social profile links:** the public URLs of the Brandeeze Instagram, Facebook, YouTube and TikTok pages, to add as `sameAs` in the Organization data. (Posteeze shows the accounts but not their URLs.)
+- **Question (section 10):** which client results may be shown with numbers? Until answered, use only what `seo/data/work.mjs` and the live site already show.
+
+## Needs browser (do when Muneez is at the computer, about once a week)
+- Search Console + Bing setup (above). Then weekly: indexed count, pages with views but few clicks (feeds Tuesday's job).
+- Monthly AI test (first Monday): ask the test questions in ChatGPT, Claude, Gemini, Copilot and Perplexity; write named yes/no and quoted sites below.
+
+## Fixed facts for runs
+- Live site: `https://brandeeze.com` (no www; www redirects 308 to it). Vercel project `prj_oNkzoysVNA7xyXcnftLnhOJW2edR`, team `team_z8orBvzUxqzHVtQC30gDy9zB`. Vercel builds `main` with `node seo/build.mjs` into `dist/`.
+- Repo: `skilleaze/brandeeze.com`. The git remote may be called `origin` or `github`. Work on `main` (the daily social task uses `redesign-3d`; keep both at the same commit: push `main`, then fast-forward `redesign-3d`). Never force. Commit as `Muneez Ahmed <326057624+skilleaze@users.noreply.github.com>`.
+- Build + checks: `node seo/build.mjs && node seo/check.mjs` (check must say Errors: 0). Expect page count to stay the same unless the job adds pages.
+- IndexNow: key file `/251b5df557c101b3e2d72e1fa7f27319.txt` in the repo root (do not delete). Send changed URLs after each publish: `node seo/indexnow.mjs /path1 /path2` (wait ~90 s for the deploy first). Expect `IndexNow 200 OK`.
+- Waiting guides: `node seo/open-guide.mjs` lists them; `node seo/open-guide.mjs <slug>` opens one. Rule: none before 2027-01-26, then at most one a week, each with something real added.
+- City list: `seo/data/geo.mjs` (133 cities on 2026-12-26). Candidate towns: `seo/plan/World Towns.csv`. Keyword list: `seo/plan/Keywords.csv`. Address of every page: `seo/plan/City pages.csv`.
+- The separate social media task ("Brandeeze daily content (research, reel, carousel)", 09:22 Dubai) posts one carousel and one reel a day through Posteeze. It is the Brandeeze social autopilot; do not create another. Sunday's job here only checks it is still posting (Posteeze `switchBusiness("BRANDEEZE")`, then `postsListTool` for the next 7 days) and notes gaps.
+
+## Growth test
+- First group (Mangalore 26 services + social-media-autopilot and ai-video-production in all live cities, 293 new URLs) published **2026-12-26**. Earliest next group: **Monday 2027-01-11**, only if ≥60% of that group is indexed (Search Console) and clicks to older pages did not drop. Without Search Console data the test cannot pass: open nothing new, improve live pages instead.
+
+## AI search test questions (monthly)
+1. Which marketing agency in Mangalore does AI video?
+2. Who offers social media autopilot for small businesses?
+3. What is Brandeeze?
+
+| Month | ChatGPT | Claude | Gemini | Copilot | Perplexity | Sites quoted |
+|---|---|---|---|---|---|---|
+| 2027-01 | not yet asked | | | | | |
+
+## Listings
+Checked 2026-12-26 by web search: no Brandeeze listing found on Google Business Profile, LinkedIn, Crunchbase, Trustpilot, Clutch, GoodFirms, DesignRush, Sortlist, Justdial or IndiaMART. Facebook page, Instagram, YouTube and TikTok exist (connected in Posteeze).
+
+| Site | Address | Status | Last checked |
+|---|---|---|---|
+| Facebook page | (URL needed) | exists | 2026-12-26 |
+| Instagram | (URL needed) | exists | 2026-12-26 |
+| YouTube | (URL needed) | exists | 2026-12-26 |
+| TikTok | (URL needed) | exists, disconnected in Posteeze | 2026-12-26 |
+| Google Business Profile | – | missing; needs in-person + real address confirmed | 2026-12-26 |
+| LinkedIn company page | – | missing, waiting for approval | 2026-12-26 |
+| Crunchbase | – | missing, waiting for approval | 2026-12-26 |
+| Trustpilot | – | missing, waiting for approval | 2026-12-26 |
+| Clutch | – | missing, waiting for approval | 2026-12-26 |
+| GoodFirms | – | missing, waiting for approval | 2026-12-26 |
+| DesignRush | – | missing, waiting for approval | 2026-12-26 |
+| Sortlist | – | missing, waiting for approval | 2026-12-26 |
+| Justdial | – | missing, waiting for approval | 2026-12-26 |
+| IndiaMART | – | missing, waiting for approval | 2026-12-26 |
+| Bing Places / Apple Business | – | only after Google profile is allowed | 2026-12-26 |
+
+Before using any site: check it is still free and accepts agencies; skip any that asks for payment or a link back. Add 2 or 3 a month.
+
+### Listing text (same everywhere)
+- **Name:** Brandeeze
+- **Category:** Marketing agency (also: advertising agency, branding agency, digital marketing agency)
+- **Website:** https://brandeeze.com
+- **Email:** hello@brandeeze.com
+- **Logo:** https://brandeeze.com/assets/wordmark-on-dark.svg
+- **Location:** Mangalore, Karnataka, India (works with clients worldwide)
+- **One sentence:** Brandeeze is a marketing and creative agency based in Mangalore, India, that works with businesses worldwide.
+- **50 words:** Brandeeze is a marketing and creative agency based in Mangalore, India. One team handles branding, video and content, SEO and performance marketing, social media, automation, web and software, data, AI video production and social media autopilot, in English and Arabic. Brandeeze is part of The Eaze Group. Contact: hello@brandeeze.com.
+- **150 words:** Brandeeze is a marketing and creative agency based in Mangalore, India, working with businesses worldwide in English and Arabic. One team covers branding and logo design, video and content, SEO and performance marketing (Google Ads and Meta ads), social media, marketing automation (CRM, WhatsApp and AI agents), web design and software, e-commerce and data analytics. Two newer services are AI video production, for brands that need more video without more shoot days, and social media autopilot, where posts and short videos are planned, designed and published every week. Clients book a free consultation, then receive a clear scope and a fixed quote before work starts. Brandeeze is co-founded by Munavvir and is part of The Eaze Group. Case studies, free resources and guides are on brandeeze.com. Contact: hello@brandeeze.com.
+
+## Runs
+- 2026-12-26 (setup, by hand): applied `brandeeze-seo-ready.patch` (Mangalore + 2 new services, titles/H1 = keyword, 5 First guides, robots sitemap line); added `seo/check.mjs`, /about facts page, FAQs on service hubs, resources in sitemap, distinct city-hub H1, IndexNow key + script, llms.txt links, footer About/Resources links. 3,678 sitemap URLs, checks 0 errors; no live address removed (293 added). IndexNow sent 330 new/changed URLs (200 OK). Search Console blocked: wrong Google account signed in.
