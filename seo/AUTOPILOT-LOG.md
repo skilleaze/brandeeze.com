@@ -4,14 +4,12 @@ Read `seo/AUTOPILOT.md` first (the rules). This log is the memory between runs: 
 
 ## Needs Muneez
 - **Yes/no (new 2026-12-26):** the Organization data on every page still says "a creative and marketing agency" with no place, while /about, llms.txt, the home FAQ and the listing text say "a marketing and creative agency based in Mangalore, India". Fixing it is one line in `seo/build.mjs` but touches all ~3,680 pages, which is over the 10-pages-a-day rule. Reply yes to allow this one sitewide change.
-- **Search Console:** Chrome on the Mac is signed in as sketcheaze@gmail.com, which has no access to brandeeze.com. Muneez to sign in to the Google account that owns muneezahmed.com (or the Skilleaze account), then: add `https://brandeeze.com/` as a URL-prefix property, verify with the HTML file (put it in the repo root, publish, press Verify, never delete it), submit `sitemap.xml` and `sitemap-guides.xml`, inspect + request indexing for: `/`, `/about`, `/mangalore`, `/services/social-media-autopilot`, `/services/ai-video-production`.
-- **Bing Webmaster Tools:** after Search Console, import from Google Search Console; confirm both sitemaps came across.
 - **Business listings:** approve the list and text below (one yes covers the list). Google Business Profile needs: does Brandeeze meet customers in person in Mangalore, and the real street address.
 - **Social profile links:** the public URLs of the Brandeeze Instagram, Facebook, YouTube and TikTok pages, to add as `sameAs` in the Organization data. (Posteeze shows the accounts but not their URLs.)
 - **Question (section 10):** which client results may be shown with numbers? Until answered, use only what `seo/data/work.mjs` and the live site already show.
 
 ## Needs browser (do when Muneez is at the computer, about once a week)
-- Search Console + Bing setup (above). Then weekly: indexed count, pages with views but few clicks (feeds Tuesday's job).
+- Search Console: domain property `sc-domain:brandeeze.com` in Google account tech.skilleaze@gmail.com (in Chrome it is `/u/2/`). Bing Webmaster Tools: `https://brandeeze.com/` in the Bing account already signed in, verified by the msvalidate.01 meta tag in index.html (never remove). Weekly: indexed count, pages with views but few clicks (feeds Tuesday's job).
 - Monthly AI test (first Monday): ask the test questions in ChatGPT, Claude, Gemini, Copilot and Perplexity; write named yes/no and quoted sites below.
 
 ## Fixed facts for runs
@@ -70,6 +68,7 @@ Before using any site: check it is still free and accepts agencies; skip any tha
 - **150 words:** Brandeeze is a marketing and creative agency based in Mangalore, India, working with businesses worldwide in English and Arabic. One team covers branding and logo design, video and content, SEO and performance marketing (Google Ads and Meta ads), social media, marketing automation (CRM, WhatsApp and AI agents), web design and software, e-commerce and data analytics. Two newer services are AI video production, for brands that need more video without more shoot days, and social media autopilot, where posts and short videos are planned, designed and published every week. Clients book a free consultation, then receive a clear scope and a fixed quote before work starts. Brandeeze is co-founded by Munavvir and is part of The Eaze Group. Case studies, free resources and guides are on brandeeze.com. Contact: hello@brandeeze.com.
 
 ## Runs
+- 2026-12-26 13:50 Dubai (by hand): Search Console: brandeeze.com was already a verified domain property under tech.skilleaze; submitted sitemap-guides.xml (6 found) and resubmitted sitemap.xml (now reads 3,678); requested indexing for /about, /mangalore, /services/social-media-autopilot, /services/ai-video-production. Bing: added https://brandeeze.com/, verified with meta tag, submitted both sitemaps (processing).
 - 2026-12-26 Sat (scheduled run, 05:20 Dubai): health check OK (site, robots, sitemap 3,678 live = built, build + checks 0 errors, last publish live). Job: AI search. Added a 55-word direct answer to /services/ai-video-production (targets test question 1); checked on phone and desktop size. Fact sync: /about, llms.txt and home all say "based in Mangalore, India" and hello@brandeeze.com; Organization schema still held (see Needs Muneez).
 - Listing follow-up: web search finds no Brandeeze page on Crunchbase or Trustpilot (only similar names: Brandefy, Brandegy, Brandeed); both still missing, waiting for approval.
 - Next: Sunday checks the social task in Posteeze and writes the 5-line weekly summary. Next Saturday: direct answer on one more hub (marketing-agency or branding-agency). "your market audiences" lead fix still waits for a Tuesday/Wednesday run.
