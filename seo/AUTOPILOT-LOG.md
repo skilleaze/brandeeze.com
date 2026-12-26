@@ -46,7 +46,7 @@ Checked 2026-12-26 by web search: no Brandeeze listing found on Google Business 
 | TikTok | (URL needed) | exists, disconnected in Posteeze | 2026-12-26 |
 | Google Business Profile | – | missing; needs in-person + real address confirmed | 2026-12-26 |
 | LinkedIn company page | – | missing, waiting for approval | 2026-12-26 |
-| Crunchbase | – | missing, waiting for approval | 2026-12-26 |
+| Crunchbase | – | missing, waiting for approval (rechecked) | 2026-12-26 |
 | Trustpilot | – | missing, waiting for approval | 2026-12-26 |
 | Clutch | – | missing, waiting for approval | 2026-12-26 |
 | GoodFirms | – | missing, waiting for approval | 2026-12-26 |
@@ -70,6 +70,9 @@ Before using any site: check it is still free and accepts agencies; skip any tha
 - **150 words:** Brandeeze is a marketing and creative agency based in Mangalore, India, working with businesses worldwide in English and Arabic. One team covers branding and logo design, video and content, SEO and performance marketing (Google Ads and Meta ads), social media, marketing automation (CRM, WhatsApp and AI agents), web design and software, e-commerce and data analytics. Two newer services are AI video production, for brands that need more video without more shoot days, and social media autopilot, where posts and short videos are planned, designed and published every week. Clients book a free consultation, then receive a clear scope and a fixed quote before work starts. Brandeeze is co-founded by Munavvir and is part of The Eaze Group. Case studies, free resources and guides are on brandeeze.com. Contact: hello@brandeeze.com.
 
 ## Runs
+- 2026-12-26 Sat (scheduled run, 05:20 Dubai): health check OK (site, robots, sitemap 3,678 live = built, build + checks 0 errors, last publish live). Job: AI search. Added a 55-word direct answer to /services/ai-video-production (targets test question 1); checked on phone and desktop size. Fact sync: /about, llms.txt and home all say "based in Mangalore, India" and hello@brandeeze.com; Organization schema still held (see Needs Muneez).
+- Listing follow-up: web search finds no Brandeeze page on Crunchbase or Trustpilot (only similar names: Brandefy, Brandegy, Brandeed); both still missing, waiting for approval.
+- Next: Sunday checks the social task in Posteeze and writes the 5-line weekly summary. Next Saturday: direct answer on one more hub (marketing-agency or branding-agency). "your market audiences" lead fix still waits for a Tuesday/Wednesday run.
 - 2026-12-26 Sat (first test run of the scheduled task, started by hand after setup, 01:30 Dubai; clone, build, check, push and log all worked): health check OK (site, robots, sitemap 3,678 live = built, build + checks 0 errors). Job: AI search. Added a 56-word direct answer to /services/social-media-autopilot (new optional `answer` field in services.mjs, shown under the hub lead; targets test question 2). Fact sync: home FAQ "What does Brandeeze do?" and llms.txt/llms-full.txt now open with "marketing and creative agency based in Mangalore, India, that works with businesses worldwide", same as /about. Held: Organization schema description (sitewide, asked under Needs Muneez).
 - Listing follow-up: web search still finds no Brandeeze LinkedIn company page; results show a different firm, "BrandingBeez", on Clutch/GoodFirms/Sortlist/DesignRush, so listings must use the exact name and brandeeze.com to avoid mix-ups. Listings still wait for approval.
 - Next: other 25 service hubs have 8-17 word leads and no 40-60 word direct answer; add one or two per Saturday (ai-video-production next, for test question 1). Hub leads on creative-agency and influencer-marketing-agency read "your market audiences" (placeholder fill); fix on a Tuesday/Wednesday run.
