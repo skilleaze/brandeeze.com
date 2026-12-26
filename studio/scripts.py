@@ -195,4 +195,16 @@ SCRIPTS = [
    ('O', "So my phone can stay in my pocket?"),
    ('B', "Mostly. Comment AUTOMATE and I'll send you our free WhatsApp automation templates."),
   ]},
+ {'slug': 'r17-zero-click', 'date': '2027-01-08', 'kw': 'WEBSITE', 'hook': 'They read the AI answer and never clicked my website',
+  'lines': [
+   ('O', "My website visits dropped this month. Did the internet forget me?"),
+   ('B', "No. Many people now read the AI answer at the top and skip the click."),
+   ('O', "So AI reads my website and takes the credit? Rude."),
+   ('B', "Then let's make sure the answer it gives is you."),
+   ('B', "Tip one. Put a short, direct answer at the top of each service page. Two lines, plain words.", ('browser', 'Direct answer on top', 'Two lines, Plain words, No fluff')),
+   ('B', "Tip two. Say exactly where you work. Same name, area and phone everywhere online.", ('grid', 'Same details everywhere', 'Name, Area, Phone')),
+   ('B', "Tip three. Make the click worth it. One clear button, like WhatsApp us or book now.", ('notif', 'One clear button', 'WhatsApp us, Book now, Get a quote')),
+   ('O', "So fewer clicks, but better ones?"),
+   ('B', "Exactly. Comment WEBSITE and I'll send you our free thirty point website checklist."),
+  ]},
 ]
