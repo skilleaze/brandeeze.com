@@ -207,4 +207,16 @@ SCRIPTS = [
    ('O', "So fewer clicks, but better ones?"),
    ('B', "Exactly. Comment WEBSITE and I'll send you our free thirty point website checklist."),
   ]},
+ {'slug': 'r18-january-slow', 'date': '2027-01-09', 'kw': 'AUTOMATE', 'hook': 'January is so quiet I can hear my fridge thinking',
+  'lines': [
+   ('O', "January. My shop is so quiet I can hear the fridge thinking."),
+   ('B', "Everyone spent in December. Now they're counting coins."),
+   ('O', "So I just wait for February?"),
+   ('B', "No. Quiet months are for winning back your regulars."),
+   ('B', "Tip one. Message past customers on WhatsApp. A short hello and one reason to come back.", ('chat', 'Message past customers', 'Short hello, One reason to return, No spam')),
+   ('B', "Tip two. Refresh your Google profile now. New photos, January hours, one fresh offer.", ('browser', 'Refresh your Google profile', 'New photos, January hours, Fresh offer')),
+   ('B', "Tip three. Film the quiet days. Behind the scenes reels on your phone, showing how you make things.", ('grid', 'Film behind the scenes', 'On your phone, How you make it, Your real team')),
+   ('O', "So the quiet month becomes my busy prep month?"),
+   ('B', "Exactly. Comment AUTOMATE and I'll send you our free WhatsApp automation templates."),
+  ]},
 ]
