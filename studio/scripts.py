@@ -219,4 +219,16 @@ SCRIPTS = [
    ('O', "So the quiet month becomes my busy prep month?"),
    ('B', "Exactly. Comment AUTOMATE and I'll send you our free WhatsApp automation templates."),
   ]},
+ {'slug': 'r19-film-once', 'date': '2027-01-10', 'kw': 'CONTENT', 'hook': 'Three hours editing one reel. Eleven views',
+  'lines': [
+   ('O', "I spent three hours editing one reel. It got eleven views."),
+   ('B', "Eleven is a start. Who were they?"),
+   ('O', "Nine were me, checking if it worked."),
+   ('B', "Okay. Let's make one hour of filming give you a whole week of posts."),
+   ('B', "Tip one. Film one ten minute chat on your phone. Answer the five questions customers ask most.", ('checklist', 'Film one chat', 'Ten minutes, Five top questions, Just your phone')),
+   ('B', "Tip two. Cut it into short clips. One question as the hook, one answer, one reel.", ('grid', 'One answer per reel', 'Question as hook, Short answer, One clip a day')),
+   ('B', "Tip three. Turn the best answer into a carousel, a WhatsApp status and a Google post.", ('notif', 'Reuse the best answer', 'Carousel, WhatsApp status, Google post')),
+   ('O', "So I film once and post all week?"),
+   ('B', "Exactly. Comment CONTENT and I'll send you our free thirty day content plan."),
+  ]},
 ]
