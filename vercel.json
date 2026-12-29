@@ -20,7 +20,7 @@
     },
     {
       "source": "/proposals/:slug",
-      "destination": "/proposals/view.html"
+      "destination": "/api/proposal?slug=:slug"
     }
   ],
   "redirects": [
@@ -154,5 +154,10 @@
         }
       ]
     }
-  ]
+  ],
+  "functions": {
+    "api/proposal.js": {
+      "includeFiles": "proposals/view.html"
+    }
+  }
 }
