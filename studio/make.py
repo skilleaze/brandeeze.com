@@ -145,7 +145,7 @@ function render(t){{
   // speech text
   const who=document.getElementById('who');who.style.display=(ctaOn&&t>L[last].t1)||t<L[0].t0-0.15?'none':'flex';
   who.querySelector('b').textContent=L[k].who=='O'?'{NAME['O']}':'{NAME['B']}';who.querySelector('span').style.background=L[k].who=='O'?'#9aa0c0':'#EBBD4F';
-  document.querySelectorAll('.ln').forEach((el,i)=>{{el.style.display=i==k?'block':'none';}});
+  document.querySelectorAll('div.ln').forEach((el,i)=>{{el.style.display=i==k?'block':'none';}});
   const cur=document.getElementById('l'+k);const lt=t-L[k].t0;cur.style.opacity=ease((lt+0.15)/0.25);cur.style.transform=`translateY(${{(1-ease((lt+0.15)/0.3))*30}}px)`;
   cur.querySelectorAll('.kw').forEach(w=>w.classList.toggle('on',t>=+w.dataset.t-0.04));
   if(ctaOn){{const ct=document.getElementById('cta');ct.style.display='block';const lt=t-L[last].t0;ct.style.opacity=ease((lt+0.15)/0.4);

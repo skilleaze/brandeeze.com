@@ -231,4 +231,16 @@ SCRIPTS = [
    ('O', "So I film once and post all week?"),
    ('B', "Exactly. Comment CONTENT and I'll send you our free thirty day content plan."),
   ]},
+  {'slug': 'r20-resolution', 'date': '2027-01-11', 'kw': 'CONTENT', 'hook': 'My resolution was post daily. It is the eleventh',
+  'lines': [
+   ('O', "My New Year resolution was post every day. It is the eleventh."),
+   ('B', "How many posts so far?"),
+   ('O', "One. Happy New Year, with a firework sticker."),
+   ('B', "Classic. Let's swap the resolution for a system that survives February."),
+   ('B', "Tip one. Open last year's insights. Find your three best posts and remake them for this year.", ('dash', 'Remake your winners', 'Open insights, Top three posts, Remake them')),
+   ('B', "Tip two. Pick one fixed slot a week. One hour, batch the whole week of posts at once.", ('checklist', 'One weekly slot', 'Same day each week, One hour, Batch it all')),
+   ('B', "Tip three. Start a weekly series, like Tuesday tip or Friday fix. Same format, new topic.", ('grid', 'Weekly series', 'Same day, Same format, New topic')),
+   ('O', "So a system, not willpower?"),
+   ('B', "Exactly. Comment CONTENT and I'll send you our free thirty day content plan."),
+  ]},
 ]
