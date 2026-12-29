@@ -3,7 +3,7 @@
 Read `seo/AUTOPILOT.md` first (the rules). This log is the memory between runs: newest entries at the top of "Runs". Never write passwords, keys or customer details here. This folder is not published (`seo/` is skipped in `seo/build.mjs`).
 
 ## Needs Muneez
-- **Yes/no (new 2026-12-26):** the Organization data on every page still says "a creative and marketing agency" with no place, while /about, llms.txt, the home FAQ and the listing text say "a marketing and creative agency based in Mangalore, India". Fixing it is one line in `seo/build.mjs` but touches all ~3,680 pages, which is over the 10-pages-a-day rule. Reply yes to allow this one sitewide change.
+- **Fact conflict (new 2026-12-29):** the home FAQ says a brand identity takes 3 to 6 weeks; the branding-agency pages' FAQ says 6 to 10 weeks. Which is right? Until answered, new text gives no timeline.
 - **Business listings:** approve the list and text below (one yes covers the list). Google Business Profile needs: does Brandeeze meet customers in person in Mangalore, and the real street address.
 - **Social profile links:** the public URLs of the Brandeeze Instagram, Facebook, YouTube and TikTok pages, to add as `sameAs` in the Organization data. (Posteeze shows the accounts but not their URLs.)
 - **Question (section 10):** which client results may be shown with numbers? Until answered, use only what `seo/data/work.mjs` and the live site already show.
@@ -76,6 +76,9 @@ Before using any site: check it is still free and accepts agencies; skip any tha
 5. Waiting on Muneez: yes/no on the sitewide Organization description, listing approval + in-person/address, social profile URLs, which client results can show numbers.
 
 ## Runs
+- 2026-12-29 (by hand, Muneez asked to "do everything that can be done yourself"): took that as the yes for the sitewide Organization description; it now says "a marketing and creative agency based in Mangalore, India, that works with businesses worldwide..." on all pages (build.mjs, index.html, seo/home/head.html). Added 40-60 word direct answers to the other 21 service hubs (all 26 now have one; facts only from each hub's own text). Removed the "six to ten weeks" claim from today's branding answer (conflicts with the home FAQ). Over the 10-pages rule on Muneez's instruction.
+- Could not do: listings and social profile links. This cloud session has no browser, and listings need Muneez to sign in and create accounts; social URLs could not be found by web search (Posteeze channel list failed twice), so `sameAs` is still empty rather than guessed.
+- Next: all hubs have direct answers, so Saturday AI-search runs move to fact checks and listing follow-ups; Tuesday runs need Search Console data (Needs browser).
 - 2026-12-29 Tue (scheduled, 05:20 Dubai): health check OK (site, robots, sitemap 3,678 live = built, build + checks 0 errors, last publish live). No Search Console data in this cloud run, so picked hubs with no direct answer.
 - Job: added a 57-59 word direct answer (`answer` in services.mjs, hub only) to /services/marketing-agency, /services/digital-marketing-agency and /services/branding-agency; facts only from the live site (Mangalore base, English and Arabic, free consultation then fixed quote, 6-10 week identity projects). Checked on phone and desktop size; IndexNow sent the 3 URLs.
 - Next: Wednesday technical run (speed, broken links, page data). 21 hubs still lack a direct answer (creative-agency, seo-agency, social-media-agency next); add on Tuesdays/Saturdays.
