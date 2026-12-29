@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1F2235">
+<title>Proposal · Brandeeze</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/proposals/view.css">
+</head>
+<body class="pv">
+<header class="pv-top">
+  <div class="wrap pv-top-in">
+    <a href="https://brandeeze.com" class="brand" aria-label="Brandeeze home"><img src="/assets/wordmark-on-dark.svg" alt="Brandeeze" height="16"></a>
+    <span class="pv-top-meta" id="pv-date"></span>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="pv-loading" class="pv-state">Loading your proposal…</div>
+  <div id="pv-missing" class="pv-state" hidden>
+    <h1>This proposal link isn't available.</h1>
+    <p>Please check the link you received, or contact your Brandeeze representative.</p>
+  </div>
+
+  <article id="pv-doc" hidden>
+    <section class="pv-hero">
+      <p class="eyebrow" id="pv-eyebrow">Proposal</p>
+      <h1 id="pv-title"></h1>
+      <p class="pv-lede" id="pv-intro"></p>
+      <p class="pv-for">Prepared for <strong id="pv-client"></strong></p>
+      <div class="pv-stats" id="pv-stats"></div>
+    </section>
+
+    <div id="pv-sections"></div>
+
+    <section class="pv-block" id="pv-pricing-block">
+      <p class="eyebrow">Investment</p>
+      <h2>Pricing and payment</h2>
+      <div class="pv-price-grid">
+        <div class="pv-total">
+          <span class="pv-total-label">Total investment</span>
+          <span class="pv-total-amt" id="pv-total"></span>
+          <span class="pv-total-note" id="pv-total-note"></span>
+        </div>
+        <div class="pv-pay" id="pv-pay"></div>
+      </div>
+      <ul class="pv-lines" id="pv-lines"></ul>
+    </section>
+
+    <section class="pv-block pv-two">
+      <div>
+        <p class="eyebrow">Timeline</p>
+        <h2 id="pv-timeline-h"></h2>
+        <p class="pv-body" id="pv-timeline-p"></p>
+      </div>
+      <div class="pv-card">
+        <p class="eyebrow">What we need from you</p>
+        <ul class="pv-list" id="pv-needs"></ul>
+      </div>
+    </section>
+
+    <section class="pv-block pv-sign" id="pv-sign-block">
+      <div id="pv-signed" hidden>
+        <p class="eyebrow">Approved</p>
+        <h2>Thank you. This proposal is signed.</h2>
+        <p class="pv-body" id="pv-signed-p"></p>
+      </div>
+
+      <form id="pv-form" novalidate>
+        <p class="eyebrow">Accept this proposal</p>
+        <h2>Review, then sign below.</h2>
+        <p class="pv-body">By signing, you accept the scope, pricing and terms above.</p>
+
+        <div class="pv-fields">
+          <label>Full name
+            <input id="pv-name" name="name" autocomplete="name" required maxlength="120">
+          </label>
+          <label>Designation
+            <input id="pv-desig" name="designation" autocomplete="organization-title" maxlength="120">
+          </label>
+        </div>
+
+        <div class="pv-sigwrap">
+          <div class="pv-sig-head"><span>Signature</span><button type="button" class="pv-clear" id="pv-clear">Clear</button></div>
+          <canvas id="pv-pad" class="pv-pad" aria-label="Sign here"></canvas>
+          <p class="pv-hint">Sign with your mouse, finger or stylus.</p>
+        </div>
+
+        <label class="pv-terms"><input type="checkbox" id="pv-terms" name="terms"> <span>I accept the scope, pricing, payment schedule and timeline in this proposal.</span></label>
+
+        <p class="pv-error" id="pv-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn-light btn-block" id="pv-submit">Sign and accept <span class="arr">→</span></button>
+      </form>
+    </section>
+
+    <footer class="pv-foot">
+      <span>Brandeeze · brandeeze.com</span>
+      <span>Mangalore, Karnataka, India</span>
+    </footer>
+  </article>
+</main>
+
+<script src="/proposals/view.js" defer></script>
+</body>
+</html>

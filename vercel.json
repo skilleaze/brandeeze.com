@@ -17,6 +17,10 @@
     {
       "source": "/admin",
       "destination": "/admin/index.html"
+    },
+    {
+      "source": "/proposals/:slug",
+      "destination": "/proposals/view.html"
     }
   ],
   "redirects": [
