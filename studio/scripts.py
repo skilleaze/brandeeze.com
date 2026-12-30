@@ -243,4 +243,16 @@ SCRIPTS = [
    ('O', "So a system, not willpower?"),
    ('B', "Exactly. Comment CONTENT and I'll send you our free thirty day content plan."),
   ]},
+  {'slug': 'r21-ai-agent', 'date': '2027-01-12', 'kw': 'AUTOMATE', 'hook': 'My WhatsApp AI promised delivery to the moon',
+  'lines': [
+   ('O', "I switched on the AI replies in WhatsApp Business. It promised a customer delivery to the moon."),
+   ('B', "Did you tell it where you deliver?"),
+   ('O', "I told it to be helpful. It was very helpful."),
+   ('B', "Ha. The AI helper can be great, if you set it up like a new staff member, not a magician."),
+   ('B', "Tip one. Start in suggestions mode. The AI drafts the reply, you check it and tap send.", ('chat', 'Start with suggestions', 'AI drafts it, You check it, You tap send')),
+   ('B', "Tip two. Teach it your real answers. Prices, hours, delivery areas and your top questions.", ('checklist', 'Teach it the facts', 'Prices and hours, Delivery areas, Top questions')),
+   ('B', "Tip three. Set a handover rule. Complaints, refunds and custom orders always go to a human.", ('notif', 'Hand over to a human', 'Complaints, Refunds, Custom orders')),
+   ('O', "So no more moon deliveries?"),
+   ('B', "Only if you open a branch there. Comment AUTOMATE and I'll send you our free WhatsApp templates."),
+  ]},
 ]
