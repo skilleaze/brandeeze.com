@@ -245,6 +245,7 @@ function cityHub(city) {
 }
 
 /* ---------------- service hub ---------------- */
+const HUB_GUIDES = { "whatsapp-automation": ["best-whatsapp-chatbot-for-business", "Best WhatsApp chatbot for business: what to check first"], "social-media-autopilot": ["best-ai-social-media-manager", "Best AI social media manager: what matters"], "ai-video-production": ["best-ai-video-generator", "Best AI video generator: how to choose"] };
 function serviceHub(svc) {
   const url = `/services/${svc.slug}`, g = GROUPS[svc.group];
   const title = `${svc.name} | Brandeeze`;
@@ -258,6 +259,7 @@ function serviceHub(svc) {
 <section class="sec dark2"><div class="wrap grid2"><div><span class="label">Overview</span><h2 class="h2">What's included</h2><p class="muted">${esc(plain(svc.what[0]))}</p></div><ol class="deliver">${svc.deliver.map((d, i) => `<li><span class="n">0${i + 1}</span><div><h3>${esc(plain(d[0]))}</h3><p>${esc(plain(d[1]))}</p></div></li>`).join("")}</ol></div></section>
 ${(() => { const cs = WORK.filter((w) => w.groups.includes(svc.group) || (svc.group === "agency" && w.featured) || (svc.group === "data" && w.groups.includes("search")) || (svc.group === "video" && w.groups.some((g) => g === "brand" || g === "social"))).sort((x, y) => (y.images.length ? 2 : 0) + (y.featured ? 1 : 0) - ((x.images.length ? 2 : 0) + (x.featured ? 1 : 0))).slice(0, 6); return cs.length ? `<section class="sec light"><div class="wrap"><span class="label">Case studies</span><h2 class="h2">${esc(svc.name)}: proof, not promises</h2><div class="wgrid three">${cs.map(workCard).join("")}</div><p class="muted" style="margin-top:24px"><a class="u" href="/work">See all ${WORK.length} case studies</a></p></div></section>` : ""; })()}
 ${(() => { const fq = [...svc.faqs, ...(svc.groupFaqs || g.faqs || [])].map((f) => [plain(f[0]), plain(f[1])]).filter(([q]) => !/\{/.test(q)).slice(0, 6); return fq.length ? `<section class="sec light"><div class="wrap"><span class="label">FAQ</span><h2 class="h2">${esc(svc.name)}: questions people ask</h2>${fq.map(([q, a]) => `<details class="fq"><summary>${esc(q)}<span class="pm" aria-hidden="true"></span></summary><p>${esc(a)}</p></details>`).join("")}</div></section>` : ""; })()}
+${HUB_GUIDES[svc.slug] ? `<section class="sec light" style="padding-top:0"><div class="wrap"><span class="label">Guide</span><h2 class="h2">Read the guide</h2><p class="muted"><a class="u" href="/guides/${HUB_GUIDES[svc.slug][0]}">${esc(HUB_GUIDES[svc.slug][1])}</a></p></div></section>` : ""}
 <section class="sec dark2"><div class="wrap"><span class="label">Locations</span><h2 class="h2">${esc(svc.name)} by city</h2><div class="hub">${byRegion.map(([rg, cs]) => `<div><h3>${esc(rg)}</h3><ul>${cs.map((c) => `<li><a href="/${c.slug}/${svc.slug}">${esc(svc.name)} in ${esc(c.name)}</a></li>`).join("")}</ul></div>`).join("")}</div></div></section>
 <section class="sec cta"><div class="wrap"><span class="label">Next step</span><h2 class="h-xl">Your brand is next.</h2><div class="ctas"><a class="btn btn-gold" href="/contact">Start a project${ARROW}</a></div></div></section>` + foot();
   return { url, html };
