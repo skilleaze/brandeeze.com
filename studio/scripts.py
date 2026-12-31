@@ -255,4 +255,16 @@ SCRIPTS = [
    ('O', "So no more moon deliveries?"),
    ('B', "Only if you open a branch there. Comment AUTOMATE and I'll send you our free WhatsApp templates."),
   ]},
+  {'slug': 'r22-where-is-shop', 'date': '2027-01-13', 'kw': 'AUTOMATE', 'hook': 'Seven calls just to ask where my shop is',
+  'lines': [
+   ('O', "A customer called me seven times today. Not to buy. To ask where my shop is."),
+   ('B', "What did you tell him?"),
+   ('O', "Opposite the blue building. Every building here is blue."),
+   ('B', "Ha. Let's make finding you, and finding them, a one tap job."),
+   ('B', "Tip one. Save a location quick reply. Your map pin, a landmark and the gate to use.", ('chat', 'Location quick reply', 'Map pin, Landmark, Which gate')),
+   ('B', "Tip two. Ask for their pin before delivery. WhatsApp is even testing a tap to share location card.", ('notif', 'Ask for their pin', 'Before dispatch, Pin not directions, Save it for next time')),
+   ('B', "Tip three. Put the same address and landmark on Google and your WhatsApp profile.", ('checklist', 'Same address everywhere', 'Google profile, WhatsApp profile, Website footer')),
+   ('O', "So no more blue building speech?"),
+   ('B', "Retire it with honours. Comment AUTOMATE and I'll send you our free WhatsApp templates."),
+  ]},
 ]
