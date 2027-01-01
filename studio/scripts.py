@@ -267,4 +267,16 @@ SCRIPTS = [
    ('O', "So no more blue building speech?"),
    ('B', "Retire it with honours. Comment AUTOMATE and I'll send you our free WhatsApp templates."),
   ]},
+  {'slug': 'r23-next-question', 'date': '2027-01-14', 'kw': 'WEBSITE', 'hook': 'Google finished my customer\'s question before she did',
+  'lines': [
+   ('O', "A customer asked Google about my bakery. Google finished her question before she did."),
+   ('B', "Yep. Google now suggests the follow up question while people type in its AI answers."),
+   ('O', "Google reads minds now? My staff can't even finish my sentences."),
+   ('B', "Ha. It guesses the next question. Your job is to make sure your answer is out there."),
+   ('B', "Tip one. Open your WhatsApp chats and write down the five questions people ask after price.", ('checklist', 'Find the next question', 'Delivery, Parking, Open today')),
+   ('B', "Tip two. Answer each one on your website. The question as a heading, the answer in one line.", ('browser', 'One question, one answer', 'Question as heading, Answer in one line, No jargon')),
+   ('B', "Tip three. Copy the same answers into your Google profile and your WhatsApp quick replies.", ('chat', 'Same answer everywhere', 'Website, Google profile, Quick replies')),
+   ('O', "So I answer the next question before they even ask it?"),
+   ('B', "Exactly. Comment WEBSITE and I'll send you our free thirty point website checklist."),
+  ]},
 ]

@@ -205,9 +205,9 @@ def render(slug, hp, wav, total, day, preview=False):
             pg.evaluate(f'render({i / FPS:.4f})'); ff.stdin.write(pg.screenshot(type='jpeg', quality=88))
         ff.stdin.close(); ff.wait(); b.close()
     bed = f'{ST}/music/bed{day % 3 + 1}.wav'
-    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', wav, '-i', bed, '-filter_complex',
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', silent, '-i', wav, '-stream_loop', '-1', '-i', bed, '-filter_complex',
         f'[1:a]apad=whole_dur={total:.2f},aresample=44100,aformat=channel_layouts=stereo,asplit=2[vo][vo2];'
-        f'[2:a]volume=0.16,afade=t=out:st={total - 1.6:.2f}:d=1.6[bg];[bg][vo]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=350[duck];'
+        f'[2:a]atrim=0:{total:.2f},asetpts=N/SR/TB,volume=0.16,afade=t=out:st={total - 1.6:.2f}:d=1.6[bg];[bg][vo]sidechaincompress=threshold=0.04:ratio=6:attack=20:release=350[duck];'
         f'[duck][vo2]amix=inputs=2:duration=first:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]',
         '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], check=True)
     os.remove(silent)
