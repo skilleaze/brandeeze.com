@@ -279,4 +279,16 @@ SCRIPTS = [
    ('O', "So I answer the next question before they even ask it?"),
    ('B', "Exactly. Comment WEBSITE and I'll send you our free thirty point website checklist."),
   ]},
+  {'slug': 'r24-ins-outs', 'date': '2027-01-15', 'kw': 'BRAND', 'hook': 'My 2027 business ins and outs list',
+  'lines': [
+   ('O', "I made my 2027 business ins and outs list. Out, sleep. In, answering WhatsApp at midnight."),
+   ('B', "That's not a list. That's a cry for help."),
+   ('O', "Fine. What's on your list then?"),
+   ('B', "Three swaps that make your brand clearer this year. Out with the old habit, in with the easy fix."),
+   ('B', "Swap one. Out, jargon. In, the words your customers use. Copy them straight from their WhatsApp messages.", ('browser', 'Out: jargon', 'Customer words, From their messages, Plain and clear')),
+   ('B', "Swap two. Out, stock photos of smiling strangers. In, your real team and your real shop, filmed on your phone.", ('grid', 'Out: stock photos', 'Real team, Real shop, Your phone')),
+   ('B', "Swap three. Out, five staff with five different pitches. In, one sentence everyone uses. We help who, do what.", ('chat', 'Out: five pitches', 'One sentence, We help who, Do what')),
+   ('O', "So out, midnight replies. In, one clear sentence?"),
+   ('B', "Now that's a list. Comment BRAND and I'll send you our free brand starter kit."),
+  ]},
 ]
