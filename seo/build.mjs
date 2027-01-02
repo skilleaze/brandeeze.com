@@ -13,6 +13,8 @@ const OUT = path.join(ROOT, "dist");
 const SITE = "https://brandeeze.com";
 const TODAY = new Date().toISOString().slice(0, 10);
 const HQ = { city: "Dubai", cc: "AE", utc: 4 };
+// Where the team is based: its city pages may carry a longer direct answer (`baseAnswer` in services.mjs)
+const BASE_CITY = "mangalore";
 const DS = "/_ds/brandeez-design-system-fbe1068f-90f0-4bec-97b9-453ac5cf9fae/tokens/fonts.css";
 const CONTACT_LABEL = { brand: "Branding", video: "Video & content", search: "SEO & performance", data: "SEO & performance", social: "Social media", automation: "Automation", web: "Web & software" };
 
@@ -214,7 +216,7 @@ function servicePage(svc, city) {
     crumbSchema(crumbItems),
     { "@type": "FAQPage", mainEntity: faqSel.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) }] };
   const quick = `<section class="sec quick"><div class="wrap"><div class="qa"><span class="label">In short</span><dl>
-    <div><dt>What</dt><dd>${esc(`Brandeeze provides ${topic} for businesses in ${city.name}, ${co.short}.`)}</dd></div>
+    <div><dt>What</dt><dd>${esc(city.slug === BASE_CITY && svc.baseAnswer ? svc.baseAnswer : `Brandeeze provides ${topic} for businesses in ${city.name}, ${co.short}.`)}</dd></div>
     <div><dt>Includes</dt><dd>${esc(list(deliver.slice(0, 4).map((d) => lc(F(d[0])))))}.</dd></div>
     <div><dt>Working together</dt><dd>${esc(`${ctx.tz.short}; quotes in ${co.cur[0] === "USD" ? "USD" : co.cur[0] + " or USD"}; content in ${list(co.lang.slice(0, 2))}.`)}</dd></div>
     <div><dt>Proof</dt><dd><a class="u" href="/work/${proofs[0].slug}">${esc(proofs[0].client)}</a>: ${esc(proofs[0].headline)}.</dd></div>
